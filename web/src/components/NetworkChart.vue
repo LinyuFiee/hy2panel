@@ -80,16 +80,21 @@ function area(key) {
       <span class="metric download-metric">
         <i class="series-dot" aria-hidden="true"></i>
         <span class="metric-label">下载</span>
-        <strong>{{ formatRate(latest.rx) }}</strong>
+        <strong>{{ normalizedSamples.length ? formatRate(latest.rx) : '—' }}</strong>
       </span>
       <span class="metric upload-metric">
         <i class="series-dot" aria-hidden="true"></i>
         <span class="metric-label">上传</span>
-        <strong>{{ formatRate(latest.tx) }}</strong>
+        <strong>{{ normalizedSamples.length ? formatRate(latest.tx) : '—' }}</strong>
       </span>
     </div>
 
     <div class="network-canvas" :class="{ empty: !normalizedSamples.length }">
+      <div v-if="normalizedSamples.length" class="chart-value-axis" aria-hidden="true">
+        <span :style="{ top: `${top / height * 100}%` }">{{ formatRate(maximum) }}</span>
+        <span :style="{ top: `${(top + bottom) / 2 / height * 100}%` }">{{ formatRate(maximum / 2) }}</span>
+        <span :style="{ top: `${bottom / height * 100}%` }">0 B/s</span>
+      </div>
       <svg
         :viewBox="`0 0 ${width} ${height}`"
         role="img"
@@ -141,20 +146,20 @@ function area(key) {
   min-width: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 0.9rem;
-  margin-bottom: 0.45rem;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 0.85rem;
 }
 
 .metric {
   min-width: 0;
   display: inline-flex;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: 0.45rem;
 }
 
 .series-dot {
-  width: 0.42rem;
-  height: 0.42rem;
+  width: 0.5rem;
+  height: 0.5rem;
   align-self: center;
   border-radius: 50%;
   background: var(--chart-1);
@@ -167,15 +172,15 @@ function area(key) {
 
 .metric-label {
   color: var(--muted-foreground);
-  font-size: 0.67rem;
+  font-size: 0.75rem;
 }
 
 .metric strong {
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 0.73rem;
-  font-weight: 650;
-  letter-spacing: -0.006em;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -186,9 +191,6 @@ function area(key) {
   flex: 1;
   align-items: stretch;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--border) 64%, transparent);
-  border-radius: 0.35rem;
-  background: color-mix(in srgb, var(--muted) 18%, transparent);
 }
 
 .network-canvas.empty {
@@ -197,26 +199,49 @@ function area(key) {
 
 .network-canvas svg {
   width: 100%;
-  min-height: 10.25rem;
+  height: 13rem;
   display: block;
   overflow: hidden;
   shape-rendering: geometricPrecision;
 }
 
+.network-canvas:not(.empty) svg {
+  width: calc(100% - 5rem);
+  margin-left: 5rem;
+}
+
+.chart-value-axis {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.chart-value-axis span {
+  position: absolute;
+  right: 0.3rem;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
 .chart-grid {
-  stroke: color-mix(in srgb, var(--border) 78%, transparent);
+  stroke: var(--surface-border, var(--border));
   stroke-width: 0.75;
   vector-effect: non-scaling-stroke;
 }
 
 .chart-grid.vertical {
-  stroke-dasharray: 1.5 4.5;
-  opacity: 0.62;
+  stroke-dasharray: 2 5;
+  opacity: 0.25;
 }
 
 .chart-line {
   fill: none;
-  stroke-width: 1.35;
+  stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -245,14 +270,14 @@ function area(key) {
   margin: 0;
   transform: translateY(-50%);
   color: var(--muted-foreground);
-  font-size: 0.67rem;
-  line-height: 1.45;
+  font-size: 0.8125rem;
+  line-height: 1.6;
   text-align: center;
 }
 
 @media (max-width: 520px) {
   .network-canvas svg {
-    min-height: 8.75rem;
+    height: 11rem;
   }
 }
 

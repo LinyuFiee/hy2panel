@@ -2,53 +2,53 @@ import { Activity, Gauge, ServerCog, Settings2, Wrench } from '@lucide/vue'
 
 export const DEFAULT_SECTION = 'overview'
 
+// Four workspaces share one navigation; node editing belongs to device access.
 export const NAV_ITEMS = Object.freeze([
-  {
-    id: 'overview',
-    label: '概览',
-    shortLabel: '概览',
-    eyebrow: 'CONTROL PLANE',
-    title: '运行概览',
-    description: '主机资源、服务健康与连接状态',
-    icon: Activity
-  },
-  {
-    id: 'nodes',
-    label: '节点',
-    shortLabel: '节点',
-    eyebrow: 'ENDPOINTS',
-    title: '节点管理',
-    description: '管理 Reality、Hysteria2 与客户端接入',
-    icon: ServerCog
-  },
   {
     id: 'traffic',
     label: '流量',
     shortLabel: '流量',
-    eyebrow: 'TELEMETRY',
-    title: '流量监控',
-    description: '查看协议归属、实时速率与历史趋势',
+    title: '流量观测',
+    description: '按协议归属的实时速率与历史',
     icon: Gauge
+  },
+  {
+    id: 'overview',
+    label: '接入',
+    shortLabel: '接入',
+    title: '设备接入',
+    description: '订阅与协议线路',
+    icon: Activity
   },
   {
     id: 'maintenance',
     label: '维护',
     shortLabel: '维护',
-    eyebrow: 'OPERATIONS',
     title: '维护与诊断',
-    description: '运行自检、读取日志并管理故障恢复',
+    description: '自检、日志与故障恢复',
     icon: Wrench
   },
   {
     id: 'settings',
     label: '设置',
     shortLabel: '设置',
-    eyebrow: 'SYSTEM',
-    title: '系统设置',
-    description: '核心版本、网络优化、更新与访问安全',
+    title: '设置',
+    description: '版本、网络与安全',
     icon: Settings2
+  },
+  {
+    id: 'nodes',
+    label: '线路设置',
+    shortLabel: '线路',
+    title: '线路设置',
+    description: '编辑 Reality 与 Hysteria2 的接入参数',
+    detail: true,
+    parent: 'overview',
+    icon: ServerCog
   }
 ])
+
+export const NAV_PRIMARY = Object.freeze(NAV_ITEMS.filter(item => !item.detail))
 
 const SECTION_IDS = new Set(NAV_ITEMS.map(item => item.id))
 

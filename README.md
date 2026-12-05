@@ -4,7 +4,9 @@
 
 [安装](#安装) · [客户端连接](#在-sing-box-客户端连接) · [升级](#升级) · [下载稳定版](https://github.com/LinyuFiee/hy2panel/releases/latest)
 
-![hy2panel 概览](docs/images/dashboard.png)
+![hy2panel 设备接入界面，使用本地模拟数据](docs/images/dashboard.png)
+
+截图使用开发环境模拟数据。界面采用彩色背景、深色玻璃窗口、三色窗口点与本地像素字体。顶部导航依次为流量、接入、维护、设置，右上角仅保留主题与退出，各页均可查看主机资源。接入采用订阅与协议双栏；点击线路只展开该节点设置。流量页内分为「流量趋势」与「明细与测速」：前者支持折线和立体柱图，后者集中显示协议明细、主机网络、供应商套餐和 VPS 测速。设置页内分为「版本与更新」「网络」「供应商」「安全与外观」，切换分类保留未提交的输入。节点二维码每次打开凭据时出票一次，轮询和凭据更新不会重播。支持亮色、深色、跟随系统与手机访问，减少动态效果设置下呈现静态内容。
 
 ## 版本策略
 
@@ -78,9 +80,11 @@ export SING_BOX_VERSION="1.14.4"
 
 ## 在 sing-box 客户端连接
 
-1. 在面板概览点击「创建并复制订阅」。在 sing-box 官方客户端新建**远程配置**，粘贴 HTTPS 地址，下载后选中这份配置再启动。这里返回原生 sing-box JSON，不需要订阅转换网站。原有单节点链接和二维码仍在「节点」页。
+1. 在「接入」点击「创建并复制订阅」。在 sing-box 官方客户端新建**远程配置**，粘贴 HTTPS 地址，下载后选中这份配置再启动。这里返回原生 sing-box JSON，不需要订阅转换网站。单节点链接和二维码位于对应线路的「编辑参数」中；侧栏只显示所选节点，节点公网地址在 Reality 设置内。两条线路仍共享草稿，保存会一并提交已有修改。
 2. 两个协议都启用时，客户端可自动选择，也可单独选择 Reality 或 Hysteria2。只启用一个协议时只导入该协议。保存节点参数后，**在客户端刷新原订阅**即可获取新配置；面板不会远程修改设备上正在使用的配置。
-3. HY2 连不上时，先在概览运行「诊断 HY2」。检查失败项：UDP 是否监听、节点证书是否覆盖客户端使用的域名、服务器能否解析域名。即便检查全部通过，也需要在客户端**手选 Hysteria2** 测试；自动选择可能正在走 Reality。初次下载订阅只访问面板 HTTPS，不代表节点握手成功。
+3. HY2 连不上时，先在「接入」运行「诊断 HY2」。服务端结果返回后逐项显示，全部通过时自动收起，有提醒、失败或缺失结果时展开对应详情。检查包括配置、核心服务、UDP 监听、节点证书，以及域名解析是否匹配主机 IP。即便检查全部通过，也需要在客户端**手选 Hysteria2** 测试；自动选择可能正在走 Reality。初次下载订阅只访问面板 HTTPS，不代表节点握手成功。
+
+DNS 检查使用服务器原生解析器，将 HY2 域名的全部 A/AAAA 地址与节点公网地址（`public_host` 的 IP 或解析结果）、本机网卡公网 IP 比对。任一地址不匹配就提醒；若 HY2 域名与节点公网地址相同，又没有独立网卡公网 IP 参照，也只给提醒。该检查不调用第三方 DNS 查询 API，也不验证客户端到 VPS 的公网连通性。
 
 **比较稳定性和速度：**在同一台设备、同一网络下先手选 HY2，再手选 Reality，对同一测试地址重复几次。URLTest 的毫秒数表示经该协议访问测试地址的耗时，不是带宽；测吞吐时用同一测速站，并确认测速流量经过所选节点。换 Wi-Fi 或蜂窝网络后分开记录。面板不收集设备端测试结果；「流量」里的 LibreSpeed 只测 VPS 到测速站，不能替代上述测试。
 
@@ -90,7 +94,7 @@ export SING_BOX_VERSION="1.14.4"
 
 ## Hysteria2 调优
 
-「节点 → 高级认证与带宽」提供四项设置：
+在 Hysteria2 线路的「编辑参数 → 高级认证与带宽」中提供四项设置：
 
 - **不限速**：省略服务端带宽声明，不代表一定能跑满带宽。实际拥塞控制也取决于客户端设置。
 - **上传 / 下载 Mbps**：仅作为拥塞控制的目标提示，不是限速开关。填略高于实测链路的数值，填过大会加剧拥塞。
@@ -114,7 +118,7 @@ export SING_BOX_VERSION="1.14.4"
 
 ## sing-box 版本
 
-「系统设置 → sing-box 核心」只列出本次面板包内的兼容清单。切换时服务器依次执行：精确定位 GitHub Release 资产 → 校验元数据、字节数和 SHA-256 → `sing-box version` 与生产配置 `check` → 原子切换并重启 → 健康检查失败时恢复上一版本。
+「设置 → 版本与更新 → sing-box 核心」只列出本次面板包内的兼容清单。切换时服务器依次执行：精确定位 GitHub Release 资产 → 校验元数据、字节数和 SHA-256 → `sing-box version` 与生产配置 `check` → 原子切换并重启 → 健康检查失败时恢复上一版本。
 
 ```bash
 hy2 sing-box list
@@ -149,6 +153,8 @@ hy2 update
 
 ## 升级
 
+**从 v0.9.0 更新到 v0.10.0：**在「设置 → 版本与更新 → 面板更新」检测并确认更新，或运行 `hy2 update` 并输入 `0.10.0`。本次保留现有节点配置与凭据；仍在 v0.8.0 的机器先按下面的专用路径升级到 v0.9.0，再进行常规升级。
+
 **从官方 v0.8.0 更新到 v0.9.0：**先运行 `hy2 backup`，确认有可恢复的备份并预留维护窗口。请使用 [v0.9.0 发布页](https://github.com/LinyuFiee/hy2panel/releases/tag/v0.9.0) 的一次性工具 `upgrade-from-v080.sh`，核对下载文件的 SHA-256 后再运行 `sudo bash ./upgrade-from-v080.sh --apply`。它使用新版升级器完成本次升级及必要的回滚；不要用旧面板的更新按钮替代，也不需要重新安装。修改过受管升级脚本或使用非官方二进制的机器不适用。
 
 可在有 GitHub CLI 的可信电脑上校验脚本的构建来源，再将同一文件传到 VPS：
@@ -159,7 +165,7 @@ gh attestation verify ./upgrade-from-v080.sh -R LinyuFiee/hy2panel \
   --source-ref refs/tags/v0.9.0
 ```
 
-后续常规升级可以在「系统设置 → 面板更新」检测并确认目标版本，也可以运行 `hy2 update` 并输入完整版本号。服务器会核验目标安装包的 SHA-256 和包内二进制版本。
+后续常规升级可以在「设置 → 版本与更新 → 面板更新」检测并确认目标版本，也可以运行 `hy2 update` 并输入完整版本号。服务器会核验目标安装包的 SHA-256 和包内二进制版本。
 
 升级流程：预检下载和校验 → 记录受管文件/单元快照 → 安装新文件 → 配置迁移与渲染 → 重启核心和面板 → 健康检查 → 提交。配置、二进制、脚本和 systemd 单元在同一维护锁内处理，失败时尝试恢复快照。`/etc/hy2panel/panel.json` 不会被新包覆盖，域名、UUID、密钥、密码与 RackNerd 凭据会保留。
 
@@ -192,7 +198,7 @@ hy2 uninstall --purge-data                    # 同时删除 /etc/hy2panel 与�
 
 ## RackNerd 流量
 
-在对应 VPS 的 RackNerd 控制页启用 API，取得独立的 API Key 和 API Hash，再到「系统设置 → RackNerd 官方流量」填写。面板只请求 `action=info`、`bw=1`、`status=1`、`rdtype=json`，不会调用 boot、reboot、shutdown 等电源操作。
+在对应 VPS 的 RackNerd 控制页启用 API，取得独立的 API Key 和 API Hash，再到「设置 → 供应商 → RackNerd 官方流量」填写；流量页套餐区的配置按钮也会直接打开此分类。面板只请求 `action=info`、`bw=1`、`status=1`、`rdtype=json`，不会调用 boot、reboot、shutdown 等电源操作。
 
 凭据仅保存在 0600 权限的 `/etc/hy2panel/panel.json`，状态接口不返回 Key/Hash。成功结果缓存 5 分钟，失败缓存 1 分钟。RackNerd 套餐数据才接近供应商计费口径，协议流量卡片不能替代它。
 
@@ -200,7 +206,7 @@ hy2 uninstall --purge-data                    # 同时删除 /etc/hy2panel 与�
 
 BBR 按钮只应用项目内置的 `/etc/hy2panel/99-hy2panel.conf`，不接受浏览器传入任意 sysctl。BBR 主要影响 Reality 的 TCP；Hysteria2 使用 QUIC 自有拥塞控制。
 
-LibreSpeed 仅在点击后运行，默认 3 并发、下载和上传各 8 秒、HTTPS、禁用 ICMP。测速会占用带宽并计入供应商流量；测速时显示的实时网卡吞吐包含其他连接，最终结果以 LibreSpeed 输出为准。
+在「流量 → 明细与测速」中启动 LibreSpeed；它仅在点击后运行，默认 3 并发、下载和上传各 8 秒、HTTPS、禁用 ICMP。测速会占用带宽并计入供应商流量；测速时显示的实时网卡吞吐包含其他连接，最终结果以 LibreSpeed 输出为准。切换回「流量趋势」不会中断正在运行的测速。
 
 systemd 会在进程退出后重启服务；看门狗每分钟检查配置和实际监听，连续 3 次失败后先重启 sing-box。只有显式开启「自动换端口」且仍未恢复，才从 `2053、2083、2087、2096、10443` 中选择空闲端口，24 小时最多一次；换端口后必须重新导入客户端链接。
 
@@ -236,7 +242,7 @@ CGO_ENABLED=0 GOOS=linux GOARCH=amd64 \
   go build -trimpath -o dist/hy2panel-linux-amd64 ./cmd/hy2panel
 ```
 
-UI 测试会启动仅绑定 `127.0.0.1` 的 mock Vite 服务，截图写入 Playwright 测试产物目录，不会改写受版本控制的 `docs/images`：
+UI 测试会启动仅绑定 `127.0.0.1` 的 mock Vite 服务，截图写入 Playwright 测试产物目录；设计复核截图另存到 Git 忽略的 `.impeccable/review`，不会改写受版本控制的 `docs/images`：
 
 ```bash
 cd web
@@ -264,12 +270,13 @@ hy2panel-bundle-linux-amd64.tar.gz
 hy2panel-bundle-linux-amd64.tar.gz.sha256
 ```
 
-bundle 包含 Linux 二进制、全部安装/维护脚本、事务库、sing-box 清单、第三方许可声明和当前 systemd 单元。GitHub 环境支持时还会为 bundle 生成 artifact attestation。
+bundle 包含 Linux 二进制、全部安装/维护脚本、事务库、sing-box 清单、第三方许可声明和当前 systemd 单元。Release workflow 在发布前为 bundle 生成 artifact attestation，生成失败会阻止发布。
 
 ## 第三方项目
 
 - [sing-box](https://github.com/SagerNet/sing-box)：GPL-3.0-or-later（另有上游名称/关联声明限制）；安装器按 allowlist 下载官方二进制，不重打包进 hy2panel bundle
-- [Hairline](https://github.com/lucasmarkes/hairline)：MIT，登录和流量空状态中的线稿
+- [Hairline](https://github.com/lucasmarkes/hairline)：MIT，线稿组件与依赖保留在源码中，当前页面未挂载；完整许可随网页资源分发
+- [Ark Pixel](https://github.com/TakWolf/ark-pixel-font)：OFL 1.1，本地加载的中英文像素字体；许可保存在 `web/public/fonts/OFL-ArkPixel.txt`
 - [LibreSpeed CLI](https://github.com/librespeed/speedtest-cli)：LGPL-3.0，按需服务器测速
 - [Lucide](https://github.com/lucide-icons/lucide)：ISC，界面图标
 

@@ -35,7 +35,13 @@ export function useTrafficHistory({ api, canRequest, reportError }) {
       trafficLive.value = await api.trafficLive()
       return true
     } catch (failure) {
-      if (showError && failure.status !== 401 && !isCanceledRequest(failure)) reportError(failure.message)
+      if (failure.status !== 401 && !isCanceledRequest(failure) && canRequest()) {
+        const message = failure.message || '无法读取协议流量，请稍后重试。'
+        trafficLive.value = trafficLive.value
+          ? { ...trafficLive.value, stale: true, error: message }
+          : { available: false, stale: false, error: message, traffic: null }
+        if (showError) reportError(message)
+      }
       return false
     } finally {
       liveRefreshing = false
@@ -52,7 +58,10 @@ export function useTrafficHistory({ api, canRequest, reportError }) {
       trafficHistory.value = payload
       return true
     } catch (failure) {
-      if (showError && failure.status !== 401 && !isCanceledRequest(failure)) reportError(failure.message)
+      if (failure.status !== 401 && !isCanceledRequest(failure) && canRequest()) {
+        if (!trafficHistory.value) trafficHistory.value = { available: false, points: [], error: failure.message }
+        if (showError) reportError(failure.message)
+      }
       return false
     } finally {
       historyRefreshing = false

@@ -30,9 +30,11 @@ License: MIT
 
 Copyright (c) 2026 Lucas Marques
 
-hy2panel directly embeds selected package figures through Hairline's DOM API.
-The Reality/Hysteria2 protocol path in `NodeFlowFigure.vue` is project-owned
-and is not part of Hairline.
+hy2panel retains a source component that uses Hairline's DOM API and the
+package dependency. No current page mounts the figure.
+The data-driven chart in `IsometricTrafficChart.vue` is project-owned and is
+not part of Hairline. The full MIT notice also ships with the web assets at
+`web/public/licenses/Hairline-MIT.txt`.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -51,6 +53,18 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Ark Pixel Font
+
+Project: https://github.com/TakWolf/ark-pixel-font
+
+Face: Ark Pixel 12px Monospaced, Simplified Chinese (`zh_hans`)
+
+License: SIL Open Font License 1.1
+
+The unmodified WOFF2 font is hosted locally in `web/public/fonts/`.
+The complete copyright and license text ships beside it as
+`web/public/fonts/OFL-ArkPixel.txt`.
 
 ## shadcn-vue generated component sources
 

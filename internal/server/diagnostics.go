@@ -85,11 +85,7 @@ func runDiagnostics(ctx context.Context, cfg *config.Config) DiagnosticsResponse
 			add(DiagnosticCheck{ID: "hy2-listen", Name: "Hysteria2 监听", Status: "pass", Message: fmt.Sprintf("UDP %d 正在监听", cfg.Hysteria2.Port)})
 		}
 		add(checkHY2Certificate(cfg.Hysteria2.CertFile, cfg.Hysteria2.Domain, time.Now()))
-		if err := checkDNS(ctx, cfg.Hysteria2.Domain); err != nil {
-			add(DiagnosticCheck{ID: "dns", Name: "域名解析", Status: "warn", Message: err.Error(), Suggestion: "检查域名 A/AAAA 记录和本机 DNS。"})
-		} else {
-			add(DiagnosticCheck{ID: "dns", Name: "域名解析", Status: "pass", Message: "服务器能解析 HY2 域名；请在客户端核对解析地址"})
-		}
+		add(checkDNS(ctx, cfg.Hysteria2.Domain, cfg.Panel.PublicHost))
 	}
 	if cfg.Reality.Enabled {
 		if err := checkRealityTarget(ctx, cfg.Reality.ServerName); err != nil {
@@ -201,13 +197,6 @@ func checkHY2Certificate(path, domain string, now time.Time) DiagnosticCheck {
 		check.Suggestion = ""
 	}
 	return check
-}
-
-func checkDNS(ctx context.Context, domain string) error {
-	if _, err := net.DefaultResolver.LookupIPAddr(ctx, domain); err != nil {
-		return fmt.Errorf("域名 %s 解析失败: %w", domain, err)
-	}
-	return nil
 }
 
 func checkRealityTarget(ctx context.Context, serverName string) error {

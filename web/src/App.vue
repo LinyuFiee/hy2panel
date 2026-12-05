@@ -1,24 +1,29 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue'
 import {
   AlertTriangle,
+  ChevronRight,
   ExternalLink,
   LogOut,
+  Server,
   ShieldCheck,
-  Wrench
+  Wrench,
+  X
 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import DashboardView from './components/DashboardView.vue'
 import NodesView from './components/NodesView.vue'
 import MaintenanceView from './components/MaintenanceView.vue'
 import SettingsView from './components/SettingsView.vue'
-import OverviewView from './components/OverviewView.vue'
+import ConnectionView from './components/ConnectionView.vue'
 import ThemeToggle from './components/ThemeToggle.vue'
 import GithubIcon from './components/GithubIcon.vue'
+import WindowLights from './components/WindowLights.vue'
 import LoginPage from './pages/LoginPage.vue'
-import { Alert, AlertDescription, AlertTitle } from './components/ui/alert'
 import { Spinner } from './components/ui/spinner'
-import { NAV_ITEMS, DEFAULT_SECTION, findNavItem, hashForSection, sectionFromHash } from './app/navigation'
+import { Sheet, SheetContent, SheetTitle } from './components/ui/sheet'
+import { describeServiceStatus, formatBytes, formatUptime } from './utils'
+import { NAV_PRIMARY, DEFAULT_SECTION, findNavItem, hashForSection, sectionFromHash } from './app/navigation'
 import { createApiClient, isCanceledRequest } from './api/client'
 import { createPanelApi } from './api/panel'
 import { useClipboardFeedback } from './composables/useClipboard'
@@ -36,6 +41,7 @@ const notice = ref('')
 const loginBusy = ref(false)
 const state = ref(null)
 const settingsRef = ref(null)
+const nodesRef = ref(null)
 const singBoxVersions = ref(null)
 const singBoxLoading = ref(false)
 const diagnosticReport = ref(null)
@@ -46,13 +52,68 @@ const logUnit = ref('sing-box')
 const busy = reactive({ nodes: false, racknerd: false, bbr: false, speedtest: false, diagnostics: false, logs: false, recovery: false, updateCheck: false, updating: false, singBox: false })
 
 const currentNavItem = computed(() => findNavItem(activeTab.value))
-const serviceHealthy = computed(() => state.value?.status?.sing_box === 'active')
+const coreService = computed(() => describeServiceStatus(state.value?.status?.sing_box))
+let drawerTrigger = null
+const editingProtocol = ref('reality')
+
+function usageText(used, total, multiplier = 1) {
+  if (used == null || !(Number(total) > 0)) return '—'
+  return `${formatBytes(Number(used) * multiplier)} / ${formatBytes(Number(total) * multiplier)}`
+}
+function percentOf(used, total) {
+  if (used == null || !Number.isFinite(Number(used)) || !(Number(total) > 0)) return null
+  return Math.max(0, Math.min(100, Number(used) / Number(total) * 100))
+}
+const railReadings = computed(() => {
+  const s = state.value?.status || {}
+  const cpu = Number.isFinite(s.cpu_percent) ? s.cpu_percent : null
+  return [
+    { name: 'CPU', value: cpu === null ? '—' : `${cpu.toFixed(1)}%`, percent: cpu === null ? null : percentOf(cpu, 100) },
+    { name: '内存', value: usageText(s.memory_used_mb, s.memory_total_mb, 1024 * 1024), percent: percentOf(s.memory_used_mb, s.memory_total_mb) },
+    { name: '磁盘', value: usageText(s.disk_used_bytes, s.disk_total_bytes), percent: percentOf(s.disk_used_bytes, s.disk_total_bytes) },
+    { name: '负载', value: s.load_average || '—', percent: null }
+  ]
+})
+
+function openLineSettings(protocol = 'reality') {
+  drawerTrigger = document.activeElement
+  editingProtocol.value = ['reality', 'hysteria2'].includes(protocol) ? protocol : 'reality'
+  switchTab('nodes')
+}
+
+async function focusLineSettings(event) {
+  event.preventDefault()
+  await nextTick()
+  const heading = document.getElementById(`edit-${selectedProtocol.value}-heading`)
+  heading?.focus({ preventScroll: true })
+  heading?.scrollIntoView({ block: 'start', behavior: 'instant' })
+}
+
+function focusMain() {
+  document.getElementById('main-content')?.focus()
+}
+
+function restoreDrawerFocus(event) {
+  event.preventDefault()
+  const target = drawerTrigger?.isConnected ? drawerTrigger : document.getElementById('main-content')
+  target?.focus()
+  drawerTrigger = null
+  editingProtocol.value = 'reality'
+}
 const isOverview = computed(() => activeTab.value === 'overview')
 const maintenanceLabel = computed(() => maintenanceBusy.value ? '维护任务运行中' : '无维护任务')
 const routeAnnouncement = computed(() => `当前页面：${currentNavItem.value.title}`)
+const workspaceRouteKey = computed(() => activeTab.value === 'nodes' ? 'overview' : activeTab.value)
 
 const nodeDraft = useNodeDraft()
 const { form, conflict: nodeDraftConflict } = nodeDraft
+const selectedProtocol = computed(() => editingProtocol.value)
+
+async function focusIncompleteHysteriaDraft() {
+  editingProtocol.value = 'hysteria2'
+  await nextTick()
+  nodesRef.value?.focusMissingRate()
+}
 const clipboard = useClipboardFeedback()
 const { copied } = clipboard
 const polling = usePolling()
@@ -277,6 +338,12 @@ function switchTab(tab, { updateHash = true } = {}) {
   }
   if (section === 'maintenance' && !logEntries.value.length) loadLogs()
   if (section === 'settings') loadSingBoxVersions()
+}
+
+async function openVendorSettings() {
+  switchTab('settings')
+  await nextTick()
+  settingsRef.value?.showVendorSettings()
 }
 
 function showNotice(message, copyKey = '') {
@@ -546,14 +613,13 @@ onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', handleVisibilityChange)
 })
 </script>
-
 <template>
-  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <a class="skip-link" href="#main-content" @click.prevent="focusMain">跳到主要内容</a>
 
   <main v-if="view === 'loading' || view === 'leaving'" id="main-content" class="boot" tabindex="-1" aria-live="polite">
     <img class="boot-logo" src="/logo.png" alt="" />
-    <Spinner :label="view === 'leaving' ? '正在退出登录' : '正在连接控制平面'" class="boot-spinner" />
-    <strong>{{ view === 'leaving' ? '正在退出登录' : '正在连接控制平面' }}</strong>
+    <Spinner :label="view === 'leaving' ? '正在退出登录' : '正在读取面板'" />
+    <p>{{ view === 'leaving' ? '正在退出登录' : '正在读取面板' }}</p>
   </main>
 
   <LoginPage
@@ -564,75 +630,62 @@ onBeforeUnmount(() => {
     @submit="login"
   />
 
-  <div v-else class="shell">
-    <aside class="sidebar">
-      <a class="brand" :href="hashForSection('overview')" @click.prevent="switchTab('overview')">
-        <img src="/logo.png" alt="" /><span>hy2panel</span>
-      </a>
-
-      <nav class="side-nav" aria-label="控制台分区">
-        <a
-          v-for="item in NAV_ITEMS"
-          :key="item.id"
-          :href="hashForSection(item.id)"
-          :class="{ active: activeTab === item.id }"
-          :aria-current="activeTab === item.id ? 'page' : undefined"
-          @click.prevent="switchTab(item.id)"
-        >
-          <component :is="item.icon" :size="18" />
-          <span>{{ item.label }}</span>
-        </a>
-      </nav>
-
-      <div class="side-foot">
-        <a class="side-link" href="https://github.com/LinyuFiee/hy2panel" target="_blank" rel="noopener noreferrer">
-          <GithubIcon /><span>GitHub</span><ExternalLink :size="12" />
-        </a>
-      </div>
-    </aside>
-
-    <div class="workspace">
-      <header class="topbar">
-        <div class="topbar-context">
-          <img src="/logo.png" alt="" />
-          <h1 class="topbar-title" :aria-label="currentNavItem.title">{{ currentNavItem.label }}</h1>
+  <div v-else class="desk">
+    <header class="desk-head">
+      <div class="topbar">
+        <div class="window-brand">
+          <WindowLights />
+          <a class="desk-brand" :href="hashForSection('overview')" @click.prevent="switchTab('overview')"><span>hy2panel</span></a>
         </div>
-        <div class="topbar-actions">
-          <span v-if="isOverview && state.status?.sing_box" class="chip overview-service" title="sing-box 服务状态">
-            <i></i><span>{{ serviceHealthy ? 'sing-box 运行中' : `sing-box：${state.status.sing_box}` }}</span>
-          </span>
-          <span v-else-if="!isOverview" class="chip" :class="serviceHealthy ? 'chip-ok' : 'chip-bad'" :title="serviceHealthy ? 'sing-box 服务运行正常' : 'sing-box 服务需要检查'">
-            <i></i><span>{{ serviceHealthy ? '在线' : '异常' }}</span>
-          </span>
-          <span v-if="!isOverview || maintenanceBusy" class="chip" :class="{ 'chip-warn': maintenanceBusy }" :title="maintenanceLabel">
-            <Wrench :size="12" /><span>{{ maintenanceBusy ? '维护中' : '空闲' }}</span>
-          </span>
+        <nav class="workspace-nav" aria-label="工作模式">
+          <a v-for="item in NAV_PRIMARY" :key="item.id" :href="hashForSection(item.id)"
+            class="workspace-tab" :class="{ active: activeTab === item.id || (activeTab === 'nodes' && item.id === 'overview') }"
+            :aria-current="activeTab === item.id || (activeTab === 'nodes' && item.id === 'overview') ? 'page' : undefined"
+            @click.prevent="switchTab(item.id)">
+            <component :is="item.icon" :size="16" aria-hidden="true" />{{ item.label }}
+          </a>
+        </nav>
+        <div class="desk-actions">
           <ThemeToggle compact />
-          <button class="icon-btn" type="button" aria-label="退出登录" title="退出登录" @click="logout">
-            <LogOut :size="16" />
-          </button>
+          <button class="desk-tool" type="button" title="退出登录" aria-label="退出登录" @click="logout"><LogOut :size="16" aria-hidden="true" /></button>
         </div>
-      </header>
+      </div>
+    </header>
 
-      <main id="main-content" class="content" tabindex="-1">
+    <main id="main-content" class="stage" tabindex="-1">
+      <section class="host-summary" aria-label="主机资源">
+        <div class="host-identity">
+          <span class="host-icon" aria-hidden="true"><Server :size="19" /></span>
+          <div><span class="host-address mono">{{ state.config?.panel?.public_host || '地址未知' }}</span>
+            <span class="service-state" :data-tone="coreService.tone"><i aria-hidden="true"></i>sing-box {{ coreService.label }}</span>
+          </div>
+        </div>
+        <dl class="host-readings">
+          <div v-for="reading in railReadings" :key="reading.name" :data-resource="reading.name">
+            <dt>{{ reading.name }}</dt><dd class="mono">{{ reading.value }}</dd>
+            <dd v-if="reading.percent !== null" class="resource-meter" aria-hidden="true"><i :style="{ width: `${reading.percent}%` }"></i></dd>
+          </div>
+          <div class="host-uptime"><dt>运行时长</dt><dd class="mono">{{ state.status?.uptime_seconds != null ? formatUptime(state.status.uptime_seconds) : '—' }}</dd></div>
+        </dl>
+      </section>
+      <button v-if="maintenanceBusy" type="button" class="maintenance-notice" @click="switchTab('maintenance')"><Wrench :size="14" aria-hidden="true" />维护任务进行中<ChevronRight :size="14" aria-hidden="true" /></button>
         <div class="route-announcement sr-only" aria-live="polite">{{ routeAnnouncement }}</div>
 
-        <Alert v-if="error" variant="destructive" class="page-alert" aria-live="assertive">
-          <AlertTriangle />
-          <AlertTitle>操作未完成</AlertTitle>
-          <AlertDescription>{{ error }}</AlertDescription>
-        </Alert>
-        <Alert v-if="notice && !isOverview" variant="success" class="page-alert" aria-live="polite">
-          <ShieldCheck />
-          <AlertTitle>操作已完成</AlertTitle>
-          <AlertDescription>{{ notice }}</AlertDescription>
-        </Alert>
+        <div v-if="error" class="notice" data-tone="bad" role="alert">
+          <AlertTriangle :size="15" aria-hidden="true" />
+          <div><strong>操作未完成</strong><p>{{ error }}</p></div>
+        </div>
+        <div v-if="notice && !isOverview" class="notice" data-tone="ok" role="status">
+          <ShieldCheck :size="15" aria-hidden="true" />
+          <div><strong>操作已完成</strong><p>{{ notice }}</p></div>
+        </div>
 
-        <div class="view" :data-section="activeTab">
-          <OverviewView
-            v-if="isOverview"
+        <div :key="workspaceRouteKey" class="view" :data-section="activeTab">
+          <ConnectionView
+            v-if="activeTab === 'overview' || activeTab === 'nodes'"
             :config="state.config"
             :status="state.status || {}"
+            :meta="state.node_meta || {}"
             :report="diagnosticReport"
             :diagnosing="busy.diagnostics"
             :report-invalidated="reportInvalidated"
@@ -641,6 +694,7 @@ onBeforeUnmount(() => {
             :session="session"
             :copied="copied === 'subscription' && notice === '订阅地址已复制'"
             @diagnostics="runDiagnostics"
+            @edit="openLineSettings"
             @copied="showNotice('订阅地址已复制', 'subscription')"
             @revoked="showNotice('订阅地址已撤销')"
           />
@@ -654,20 +708,8 @@ onBeforeUnmount(() => {
             :history-range="trafficHistoryRange"
             :history-loading="trafficHistoryLoading"
             @speedtest="startSpeedTest"
-            @settings="switchTab('settings')"
+            @settings="openVendorSettings"
             @history-range="setTrafficHistoryRange"
-          />
-          <NodesView
-            v-else-if="activeTab === 'nodes'"
-            :form="form"
-            :links="state.links"
-            :meta="state.node_meta"
-            :saving="busy.nodes"
-            :dirty="nodeDraft.dirty.value"
-            :conflict="nodeDraftConflict"
-            :copied="copied"
-            @save="saveNodes"
-            @copy="copyLink"
           />
           <MaintenanceView
             v-else-if="activeTab === 'maintenance'"
@@ -696,468 +738,152 @@ onBeforeUnmount(() => {
             @rollback-sing-box="rollbackSingBox"
           />
         </div>
-      </main>
+    </main>
+    <footer class="desk-footer">
+      <span>hy2panel <span class="mono">{{ state.update?.current_version ? `v${state.update.current_version}` : '' }}</span></span>
+      <span>单机管理 · 运行状态以服务端为准</span>
+      <a href="https://github.com/LinyuFiee/hy2panel" target="_blank" rel="noopener noreferrer"><GithubIcon /><span>GitHub</span><ExternalLink :size="12" aria-hidden="true" /></a>
+    </footer>
 
-      <nav class="tabbar" aria-label="底部导航">
-        <a
-          v-for="item in NAV_ITEMS"
-          :key="item.id"
-          :href="hashForSection(item.id)"
-          :class="{ active: activeTab === item.id }"
-          :aria-current="activeTab === item.id ? 'page' : undefined"
-          @click.prevent="switchTab(item.id)"
-        >
-          <component :is="item.icon" :size="20" />
-          <span>{{ item.label }}</span>
-        </a>
-      </nav>
-    </div>
+    <Sheet :open="activeTab === 'nodes'" @update:open="open => { if (!open) switchTab('overview') }">
+      <SheetContent class="node-drawer" :show-close-button="false" :aria-describedby="undefined" @open-auto-focus="focusLineSettings" @close-auto-focus="restoreDrawerFocus">
+        <header class="drawer-head">
+          <SheetTitle>线路设置</SheetTitle>
+          <button type="button" class="drawer-close" aria-label="关闭线路设置" @click="switchTab('overview')">
+            <X :size="18" aria-hidden="true" />
+          </button>
+        </header>
+        <div class="drawer-body">
+          <NodesView
+            :key="selectedProtocol"
+            ref="nodesRef"
+            :protocol="selectedProtocol"
+            :form="form"
+            :links="state.links"
+            :meta="state.node_meta"
+            :saving="busy.nodes"
+            :dirty="nodeDraft.dirty.value"
+            :conflict="nodeDraftConflict"
+            :copied="copied"
+            embedded
+            @save="saveNodes"
+            @copy="copyLink"
+            @back="switchTab('overview')"
+            @incomplete-hysteria="focusIncompleteHysteriaDraft"
+          />
+        </div>
+      </SheetContent>
+    </Sheet>
   </div>
 </template>
 
 <style scoped>
-.skip-link {
-  position: fixed;
-  z-index: 1000;
-  top: 0.75rem;
-  left: 0.75rem;
-  transform: translateY(-180%);
-  padding: 0.6rem 0.9rem;
-  border-radius: 0.6rem;
-  background: var(--primary);
-  color: var(--primary-foreground);
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: transform 0.15s ease;
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
-.boot {
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 0.8rem;
-  background: var(--background);
-  color: var(--foreground);
-}
-
-.boot:focus {
-  outline: none;
-}
-
-.boot-logo {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 0.85rem;
-}
-
-.boot-spinner {
-  color: var(--primary);
-}
-
-.boot strong {
-  color: var(--muted-foreground);
-  font-size: 0.85rem;
-  font-weight: 500;
-}
-
-.shell {
-  min-height: 100svh;
-  display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
-  background: var(--background);
-  color: var(--foreground);
-}
-
-/* ---------- sidebar ---------- */
-
-.sidebar {
-  position: sticky;
-  z-index: 30;
-  top: 0;
-  height: 100svh;
-  display: flex;
-  flex-direction: column;
-  padding: 0.8rem;
-  border-right: 1px solid var(--border);
-  background: color-mix(in srgb, var(--card) 92%, var(--background));
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 2.4rem;
-  padding: 0.2rem 0.55rem;
-  color: var(--foreground);
-  text-decoration: none;
-}
-
-.brand img {
-  width: 1.65rem;
-  height: 1.65rem;
-  border-radius: 0.45rem;
-}
-
-.brand span {
-  font-size: 0.9rem;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-}
-
-.side-nav {
-  display: grid;
-  gap: 0.2rem;
-  margin-top: 1.7rem;
-}
-
-.side-nav a {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 2.4rem;
-  padding: 0.45rem 0.7rem;
-  border-radius: 0.55rem;
-  color: var(--muted-foreground);
-  font-size: 0.8rem;
-  font-weight: 520;
-  text-decoration: none;
-  transition: color 150ms ease, background 150ms ease, transform 100ms ease;
-}
-
-.side-nav a:hover {
-  background: var(--accent);
-  color: var(--foreground);
-}
-
-.side-nav a:active {
-  transform: scale(0.985);
-}
-
-.side-nav a.active {
-  background: var(--secondary);
-  color: var(--foreground);
-  font-weight: 620;
-}
-
-.side-nav a.active::before {
-  content: '';
-  position: absolute;
-  left: -0.8rem;
-  top: 0.55rem;
-  bottom: 0.55rem;
-  width: 2px;
-  border-radius: 999px;
-  background: var(--foreground);
-}
-
-.side-nav a.active > svg {
-  color: var(--foreground);
-}
-
-.side-foot {
-  display: grid;
-  gap: 0.1rem;
-  margin-top: auto;
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--border);
-}
-
-.side-link {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 2rem;
-  padding: 0.4rem 0.6rem;
-  border-radius: 0.6rem;
-  color: var(--muted-foreground);
-  font-size: 0.74rem;
-  text-decoration: none;
-}
-
-.side-link:hover {
-  background: var(--accent);
-  color: var(--foreground);
-}
-
-.side-link svg:last-child {
-  margin-left: auto;
-  color: var(--muted-foreground);
-}
-
-/* ---------- workspace / topbar ---------- */
-
-.workspace {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.topbar {
-  position: sticky;
-  z-index: 30;
-  top: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  min-height: 3.4rem;
-  padding: 0.45rem 1.4rem;
-  border-bottom: 1px solid var(--border);
-  background: color-mix(in srgb, var(--background) 88%, transparent);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.topbar-context {
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-}
-
-.topbar-context img {
-  display: none;
-  width: 1.55rem;
-  height: 1.55rem;
-  border-radius: 0.4rem;
-}
-
-.topbar-title {
-  margin: 0;
-  color: var(--muted-foreground);
-  font-size: 0.76rem;
-  font-weight: 620;
-}
-
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.chip {
-  height: 1.7rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32rem;
-  padding: 0 0.58rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--muted-foreground);
-  font-size: 0.66rem;
-  font-weight: 620;
-  white-space: nowrap;
-}
-
-.chip i {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-.chip-ok {
-  border-color: color-mix(in srgb, var(--success) 24%, transparent);
-  color: var(--success);
-  background: color-mix(in srgb, var(--success) 7%, transparent);
-}
-
-.chip-bad {
-  border-color: color-mix(in srgb, var(--destructive) 24%, transparent);
-  color: var(--destructive);
-  background: color-mix(in srgb, var(--destructive) 7%, transparent);
-}
-
-.chip-warn {
-  border-color: color-mix(in srgb, var(--warning) 25%, transparent);
-  color: var(--warning);
-  background: color-mix(in srgb, var(--warning) 8%, transparent);
-}
-
-.icon-btn {
-  width: 2rem;
-  height: 2rem;
-  display: grid;
-  place-items: center;
-  border: 1px solid transparent;
-  border-radius: 0.5rem;
-  background: transparent;
-  color: var(--muted-foreground);
-  transition: color 150ms ease, background 150ms ease, transform 100ms ease;
-}
-
-.icon-btn:hover {
-  border-color: var(--border);
-  background: var(--card);
-  color: var(--foreground);
-}
-
-.icon-btn:active {
-  transform: scale(0.95);
-}
-
-/* ---------- content ---------- */
-
-.content {
-  flex: 1;
-  width: min(100%, 72rem);
-  margin: 0 auto;
-  padding: 2rem 1.6rem 3rem;
-}
-
-.page-alert {
-  margin-bottom: 0.9rem;
-}
-
-.page-alert :deep([data-slot='alert-description']) {
-  color: inherit;
-}
-
-.view {
-  min-width: 0;
-  animation: view-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes view-in {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* ---------- mobile bottom tab bar ---------- */
-
-.tabbar {
-  display: none;
-}
-
-@media (max-width: 900px) {
-  .shell {
-    display: block;
-  }
-
-  .sidebar {
-    display: none;
-  }
-
-  .topbar {
-    padding-inline: 0.9rem;
-  }
-
-  .topbar-context img {
-    display: block;
-  }
-
-  .topbar-title {
-    display: block;
-    color: var(--foreground);
-  }
-
-  .content {
-    padding: 1.5rem 0.9rem calc(5.2rem + env(safe-area-inset-bottom));
-  }
-
-  .tabbar {
-    position: fixed;
-    z-index: 40;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    padding: 0.35rem 0.55rem calc(0.35rem + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--border);
-    background: color-mix(in srgb, var(--card) 90%, transparent);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-  }
-
-  .tabbar a {
-    display: grid;
-    justify-items: center;
-    gap: 0.14rem;
-    min-width: 0;
-    padding: 0.32rem 0;
-    border-radius: 0.5rem;
-    color: var(--muted-foreground);
-    font-size: 0.6rem;
-    font-weight: 520;
-    text-decoration: none;
-    transition: color 150ms ease, background 150ms ease, transform 100ms ease;
-  }
-
-  .tabbar a:active {
-    transform: scale(0.96);
-  }
-
-  .tabbar a.active {
-    background: var(--secondary);
-    color: var(--foreground);
-    font-weight: 620;
-  }
-}
-
-@media (max-width: 600px) {
-  .content {
-    padding-inline: 0.8rem;
-  }
-
-  .chip span {
-    display: none;
-  }
-
-  .overview-service span {
-    display: inline;
-  }
-
-  .chip {
-    padding: 0 0.55rem;
-  }
-}
-
-@media (max-width: 390px) {
-  .topbar {
-    gap: 0.45rem;
-    padding-inline: 0.65rem;
-  }
-
-  .topbar-context {
-    gap: 0.4rem;
-  }
-
-  .topbar-title {
-    font-size: 0.72rem;
-  }
-
-  .topbar-actions {
-    gap: 0.25rem;
-  }
-
-  .chip {
-    height: 1.65rem;
-    padding-inline: 0.45rem;
-  }
-
-  .content {
-    padding-inline: 0.65rem;
-  }
-}
-
+.skip-link { position: fixed; z-index: 1000; top: 8px; left: 8px; transform: translateY(-180%); padding: 10px 16px; border-radius: 8px; background: var(--primary); color: var(--primary-foreground); text-decoration: none; }
+.skip-link:focus { transform: translateY(0); }
+.boot { min-height: 100svh; display: grid; place-items: center; align-content: center; gap: 14px; color: var(--ink-faint); }
+.boot-logo { width: 40px; height: 40px; }
+.boot p { margin: 0; font-size: 14px; }
+.boot:focus, .stage:focus { outline: none; }
+.desk { min-height: calc(100svh - 56px); display: flex; flex-direction: column; width: calc(100% - 64px); max-width: 1280px; margin: 28px auto; border: 1px solid var(--panel-border); border-radius: 22px; background: var(--window-bg); box-shadow: var(--window-shadow); backdrop-filter: blur(30px) saturate(1.05); -webkit-backdrop-filter: blur(30px) saturate(1.05); }
+.desk-head { border-bottom: 1px solid var(--rule-soft); border-radius: 21px 21px 0 0; background: var(--window-head); }
+.topbar { max-width: 1216px; min-height: 68px; margin: 0 auto; padding: 12px 28px; display: flex; align-items: center; gap: 36px; }
+.window-brand { display: flex; align-items: center; gap: 18px; flex: 0 0 auto; }
+.window-brand > .window-lights { transform: translateX(-16px); }
+.desk-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-family: var(--font-mono); font-size: 17px; font-weight: 650; letter-spacing: -0.035em; flex-shrink: 0; }
+.brand-symbol { display: grid; place-items: center; width: 31px; height: 31px; border: 1px solid var(--surface-border); background: var(--control-bg); color: var(--ink-soft); border-radius: 9px; }
+.workspace-nav { display: flex; gap: 5px; padding: 3px; border: 1px solid var(--rule-soft); border-radius: 10px; background: var(--paper-sunk); }
+.workspace-tab { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 33px; padding: 6px 17px; border: 1px solid transparent; border-radius: 7px; color: var(--ink-soft); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 150ms ease, background-color 150ms ease; }
+.workspace-tab:hover { background: var(--mark); color: var(--ink); }
+.workspace-tab.active { border-color: var(--panel-border); background: var(--mark); color: var(--ink); }
+.desk-actions { display: flex; align-items: center; gap: 7px; margin-left: auto; }
+.desk-tool { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: var(--ink-faint); }
+.desk-tool:hover { background: var(--paper-sunk); color: var(--ink); }
+.workspace-tab > svg { transition: transform 180ms cubic-bezier(.16, 1, .3, 1); }
+.workspace-tab:hover > svg { transform: translateY(-2px); }
+.workspace-tab.active > svg { transform: none; }
+.view { animation: workspace-arrive 220ms cubic-bezier(.16, 1, .3, 1); }
+@keyframes workspace-arrive { from { opacity: .74; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.stage { flex: 1; min-width: 0; width: 100%; max-width: 1216px; margin: 0 auto; padding: 24px 28px 30px; }
+.host-summary { display: flex; align-items: center; gap: 22px; min-width: 0; margin-bottom: 26px; padding: 16px 20px; border: 1px solid var(--surface-border); border-radius: 16px; background: var(--paper-raised); }
+.host-identity { display: flex; align-items: center; gap: 11px; min-width: 155px; }
+.host-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: var(--control-bg); color: var(--ink-soft); }
+.host-address { display: block; color: var(--ink); font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.service-state { display: flex; align-items: center; gap: 5px; margin-top: 3px; color: var(--ink-faint); font-size: 12px; }
+.service-state[data-tone='ok'] { color: var(--seal); }
+.service-state[data-tone='bad'] { color: var(--stamp); }
+.service-state i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.host-readings { flex: 1; min-width: 0; margin: 0; display: grid; grid-template-columns: .7fr 1.2fr 1.2fr 1fr .9fr; gap: 18px; padding-left: 22px; border-left: 1px solid var(--rule); }
+.host-readings > div { min-width: 0; }
+.host-readings dt { color: var(--ink-faint); font-size: 12px; }
+.host-readings dd { margin: 5px 0 0; font-size: 12px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.host-readings .resource-meter { max-width: 92px; height: 3px; margin-top: 7px; overflow: hidden; border-radius: 2px; background: var(--paper-sunk); }
+.resource-meter i { display: block; height: 100%; border-radius: 2px; background: var(--chart-1); opacity: .9; }
+.maintenance-notice { display: flex; align-items: center; gap: 8px; margin: -12px 0 20px; padding: 10px 14px; width: 100%; border-radius: 9px; background: var(--amber-wash); color: var(--amber-ink); font-size: 13px; }
+.maintenance-notice svg:last-child { margin-left: auto; }
+.notice { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 20px; padding: 12px 16px; border: 1px solid var(--rule); border-radius: 12px; background: var(--paper-raised); font-size: 13px; }
+.notice[data-tone='bad'] { color: var(--stamp); background: var(--stamp-wash); border-color: color-mix(in srgb, var(--stamp) 24%, var(--rule)); }
+.notice[data-tone='ok'] { color: var(--seal); background: var(--seal-wash); }
+.notice strong { display: block; font-weight: 600; }
+.notice p { margin: 3px 0 0; color: var(--ink-soft); }
+.desk-footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: calc(100% - 56px); max-width: 1160px; margin: 0 auto; padding: 16px 0 20px; border-top: 1px solid var(--rule-soft); color: var(--ink-faint); font-size: 12px; }
+.desk-footer > span:first-child .mono { margin-left: 6px; }
+.desk-footer a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; }
+.desk-footer a:hover { color: var(--primary); }
+.desk-footer a svg { width: 13px; height: 13px; }
+:global(.node-drawer) { width: min(560px, 100vw); max-width: none; padding: 0; gap: 0; border-left: 1px solid var(--panel-border); background: var(--overlay-bg); box-shadow: var(--shadow-float); animation-duration: 180ms !important; }
 @media (prefers-reduced-motion: reduce) {
-  .view {
-    animation: none;
-  }
+  :global(.node-drawer) { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+.drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--rule-soft); background: var(--overlay-bg); }
+.drawer-head h2 { font-size: 20px; font-weight: 650; letter-spacing: -0.02em; }
+.drawer-close { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink-soft); }
+.drawer-close:hover { background: var(--paper-sunk); }
+.drawer-body { flex: 1; min-height: 0; overflow: hidden; }
+@media (max-width: 1050px) {
+  .desk { width: calc(100% - 36px); margin-block: 18px; min-height: calc(100svh - 36px); }
+  .topbar { gap: 24px; }
+  .workspace-tab { padding-inline: 12px; }
+  .host-summary { flex-direction: column; align-items: stretch; gap: 14px; }
+  .host-identity { gap: 9px; }
+  .host-identity > div { display: flex; align-items: center; gap: 14px; }
+  .service-state { margin: 0; }
+  .host-icon { width: 28px; height: 28px; border-radius: 7px; }
+  .host-readings { padding: 12px 0 0; border-left: 0; border-top: 1px solid var(--rule-soft); }
+}
+@media (max-width: 760px) {
+  .desk { width: calc(100% - 24px); margin-block: 12px; min-height: calc(100svh - 24px); border-radius: 18px; }
+  .desk-head { border-radius: 17px 17px 0 0; }
+  .topbar { display: grid; grid-template-columns: 1fr auto; gap: 14px 10px; padding: 16px 20px 14px; }
+  .window-brand > .window-lights { transform: translateX(-8px); }
+  .workspace-nav { grid-row: 2; grid-column: 1 / -1; }
+  .workspace-tab { flex: 1; min-height: 40px; }
+  .stage { padding: 20px 20px 30px; }
+  .host-summary { margin-bottom: 24px; padding: 16px; }
+  .host-readings { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .desk-footer { width: calc(100% - 40px); }
+  .desk-footer > span:nth-child(2) { display: none; }
+}
+@media (max-width: 420px) {
+  .desk { width: 100%; min-height: 100svh; margin: 0; border: 0; border-radius: 0; }
+  .desk-head { border-radius: 0; }
+  .topbar { padding: 14px 14px 12px; }
+  .desk-brand { font-size: 17px; gap: 8px; }
+  .window-brand { gap: 10px; }
+  .window-brand > .window-lights { transform: translateX(-4px); }
+  .brand-symbol { width: 29px; height: 29px; }
+  .desk-actions { gap: 3px; }
+  .desk-tool { width: 30px; }
+  .workspace-tab { gap: 6px; padding: 8px 6px; }
+  .stage { padding: 18px 12px 28px; }
+  .host-summary { border-radius: 14px; padding: 14px; }
+  .host-identity > div { gap: 10px; }
+  .host-address { font-size: 12px; }
+  .host-readings { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+  .host-readings > div:first-child { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
+  .host-readings > div:first-child dd { margin: 0; }
+  .host-readings > div:first-child .resource-meter { flex: 1; max-width: none; }
+  .host-readings dd { white-space: normal; font-size: 12px; }
+  .desk-footer { width: calc(100% - 28px); }
+  .drawer-head { padding: 12px 16px; }
 }
 </style>

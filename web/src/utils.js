@@ -1,5 +1,21 @@
 const BYTE_UNITS = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB']
 
+const SERVICE_STATES = Object.freeze({
+  active: { label: '运行中', tone: 'ok' },
+  inactive: { label: '已停止', tone: 'bad' },
+  failed: { label: '启动失败', tone: 'bad' },
+  activating: { label: '启动中', tone: 'idle' },
+  deactivating: { label: '停止中', tone: 'idle' },
+  reloading: { label: '重载中', tone: 'idle' },
+  unavailable: { label: '状态不可用', tone: 'idle' }
+})
+
+export function describeServiceStatus(status) {
+  return Object.hasOwn(SERVICE_STATES, status)
+    ? SERVICE_STATES[status]
+    : { label: '状态未知', tone: 'idle' }
+}
+
 function toNonNegativeBigInt(value) {
   if (typeof value === 'bigint') return value > 0n ? value : 0n
   if (typeof value === 'number') {
