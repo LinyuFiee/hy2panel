@@ -39,19 +39,26 @@ const mockTraffic = {
   sampled_at: '2026-11-16T10:32:00Z',
   last_success: '2026-11-16T10:32:00Z',
   traffic: {
-    reality: { upload: '9007199254740993', download: '18934876160' },
+    reality: { upload: '3221225472', download: '17179869184' },
     hysteria2: { upload: '5368709120', download: '12884901888' },
     unattributed: { upload: '268435456', download: '805306368' }
   },
-  total: { upload: '9007204891889665', download: '32624934912' },
   rates: {
     reality: { upload: 586240, download: 2846720 },
     hysteria2: { upload: 294912, download: 1622016 },
     unattributed: { upload: 18432, download: 53248 }
   },
-  active_flows: { reality: 12, hysteria2: 7, unattributed: 2 },
-  attribution_coverage: 0.973
+  active_flows: { reality: 12, hysteria2: 7, unattributed: 2 }
 }
+
+// Match the production API: totals and attribution share describe the same counters.
+mockTraffic.total = Object.fromEntries(['upload', 'download'].map(direction => [
+  direction,
+  Object.values(mockTraffic.traffic).reduce((total, counter) => total + BigInt(counter[direction]), 0n).toString()
+]))
+const mockTotalBytes = BigInt(mockTraffic.total.upload) + BigInt(mockTraffic.total.download)
+const mockUnattributedBytes = BigInt(mockTraffic.traffic.unattributed.upload) + BigInt(mockTraffic.traffic.unattributed.download)
+mockTraffic.attribution_coverage = Number(mockTotalBytes - mockUnattributedBytes) / Number(mockTotalBytes)
 
 const singBoxVersions = {
   current_version: '1.14.3',
@@ -284,7 +291,7 @@ export default defineConfig({
               ...(hysteria2.enabled ? [
                 { id: 'hy2-listen', name: 'Hysteria2 监听', status: 'pass', message: `UDP ${hysteria2.port} 正在监听` },
                 { id: 'certificate', name: '节点证书', status: 'pass', message: '节点证书在有效期内，且与 HY2 域名匹配' },
-                { id: 'dns', name: '域名解析', status: 'warn', message: '模拟提醒：请核对解析记录', suggestion: '检查 DNS 服务商解析。' }
+                { id: 'dns', name: '域名解析', status: 'warn', message: 'HY2 域名解析到 203.0.113.24，与主机 IP 192.0.2.10 不匹配', suggestion: '将 HY2 域名的 A/AAAA 记录指向节点公网 IP。' }
               ] : []),
               { id: 'bbr', name: 'BBR 网络优化', status: 'pass', message: 'BBR + fq 已启用' },
               { id: 'external', name: '外部连通性', status: 'info', message: '本机不能确认客户端实际连通性', suggestion: '在设备上分别测试已启用的协议。' }

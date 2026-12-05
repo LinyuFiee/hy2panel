@@ -1,7 +1,7 @@
 <script setup>
-import { computed } from 'vue'
-import { AlertTriangle, LoaderCircle } from '@lucide/vue'
-import HairlineFigure from './HairlineFigure.vue'
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
+import { AlertTriangle, Box, ChartNoAxesCombined, Grid2x2, LoaderCircle } from '@lucide/vue'
+import IsometricTrafficChart from './IsometricTrafficChart.vue'
 import { ToggleGroup, ToggleGroupItem } from './ui/toggle-group'
 import { formatBytes, formatTimestamp } from '../utils'
 
@@ -12,6 +12,49 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['range'])
+const chartMode = ref('line')
+const chartRoot = ref(null)
+let resizeAnimation = null
+let modeRevision = 0
+
+function cancelResize() {
+  if (resizeAnimation) {
+    resizeAnimation.onfinish = null
+    resizeAnimation.cancel()
+    resizeAnimation = null
+  }
+  chartRoot.value?.style.removeProperty('overflow')
+}
+
+async function changeChartMode(value) {
+  if (value === chartMode.value) return
+  const from = chartRoot.value?.getBoundingClientRect().height
+  const revision = ++modeRevision
+  cancelResize()
+  chartMode.value = value
+  await nextTick()
+  const element = chartRoot.value
+  if (!element || revision !== modeRevision || !from || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const to = element.getBoundingClientRect().height
+  if (Math.abs(to - from) < 1) return
+  // Keep the metrics below the chart connected to the changing view. Only this
+  // bounded, user-triggered resize animates layout; live sampling never does.
+  element.style.overflow = 'clip'
+  const animation = element.animate([{ height: `${from}px` }, { height: `${to}px` }], {
+    duration: 260,
+    easing: 'cubic-bezier(.16, 1, .3, 1)',
+    fill: 'both'
+  })
+  resizeAnimation = animation
+  animation.onfinish = () => {
+    if (resizeAnimation !== animation) return
+    resizeAnimation = null
+    animation.cancel()
+    element.style.removeProperty('overflow')
+  }
+}
+
+onBeforeUnmount(() => { modeRevision += 1; cancelResize() })
 
 const rangeOptions = [
   { value: '1h', label: '1 小时', compact: '1H' },
@@ -64,14 +107,14 @@ const gapCount = computed(() => chartPoints.value.filter(point => point.gap).len
 const latestPoint = computed(() => [...chartPoints.value].reverse().find(point => !point.gap) || null)
 const validPointCount = computed(() => chartPoints.value.length - gapCount.value)
 const historyUnavailable = computed(() => props.history?.available === false)
+const initialLoading = computed(() => props.loading && props.history === null)
 const emptyTitle = computed(() => historyUnavailable.value ? '协议历史暂不可用' : '等待历史数据')
 const emptyDescription = computed(() => historyUnavailable.value
-  ? '此处为状态示意图，不是协议流量数据。实时卡与主机网络不受影响，请稍后重试。'
-  : '此处为状态示意图，不是协议流量数据。完成第一批归档后会在这里显示趋势。')
-const emptyFigureLabel = computed(() => historyUnavailable.value
-  ? '协议历史不可用状态示意图，非真实流量数据'
-  : '协议历史等待归档状态示意图，非真实流量数据')
-const chartTitle = computed(() => `协议每分钟流量历史：Reality ${formatBytes(latestPoint.value?.values?.reality || 0)} 每分钟，Hysteria2 ${formatBytes(latestPoint.value?.values?.hysteria2 || 0)} 每分钟`)
+  ? '本次未能读取历史记录，请稍后重试。当前速率和主机网络仍可独立查看。'
+  : '完成第一批分钟采样后，这里会显示协议流量趋势。')
+const chartTitle = computed(() => latestPoint.value
+  ? `协议每分钟流量历史：Reality ${formatBytes(latestPoint.value.values.reality)} 每分钟，Hysteria2 ${formatBytes(latestPoint.value.values.hysteria2)} 每分钟`
+  : '协议每分钟流量历史：尚无有效采样')
 const chartDescription = computed(() => `共 ${chartPoints.value.length} 个时间段，其中 ${validPointCount.value} 个有效时间段，${gapCount.value} 个数据中断时间段。实线为 Reality，虚线为 Hysteria2；断线不插值。纵轴上限 ${formatBytes(maximum.value)} 每分钟。`)
 
 function trafficTotal(point, protocol) {
@@ -143,8 +186,12 @@ function changeRange(value) {
 </script>
 
 <template>
-  <div class="protocol-chart" data-testid="protocol-traffic-chart">
-    <div class="protocol-chart-toolbar">
+  <div ref="chartRoot" class="protocol-chart" data-testid="protocol-traffic-chart">
+    <header class="protocol-chart-toolbar">
+      <div class="chart-scope">
+        <h3>分钟载荷</h3>
+        <span>上行 + 下行</span>
+      </div>
       <ToggleGroup
         :model-value="range"
         type="single"
@@ -168,32 +215,46 @@ function changeRange(value) {
           <span class="compact-label" aria-hidden="true">{{ option.compact }}</span>
         </ToggleGroupItem>
       </ToggleGroup>
+      <div class="chart-mode" role="group" aria-label="流量图显示方式">
+        <button type="button" aria-label="折线" :aria-pressed="chartMode === 'line'" @click="changeChartMode('line')"><Grid2x2 :size="15" aria-hidden="true" /><span>折线</span></button>
+        <button type="button" aria-label="立体" :aria-pressed="chartMode === 'isometric'" @click="changeChartMode('isometric')"><Box :size="15" aria-hidden="true" /><span>立体</span></button>
+      </div>
+    </header>
 
+    <div class="protocol-chart-meta">
       <div class="archive-state" aria-live="polite">
         <template v-if="loading">
-          <LoaderCircle class="loading-icon" :size="13" aria-hidden="true" />正在更新
+          <LoaderCircle class="loading-icon" :size="13" aria-hidden="true" />{{ initialLoading ? '正在读取' : '正在更新' }}
         </template>
+        <template v-else-if="historyUnavailable">历史暂不可用</template>
+        <template v-else-if="!chartPoints.length">等待采样</template>
         <template v-else-if="gapCount">
           <AlertTriangle :size="13" aria-hidden="true" />{{ gapCount }} 个时间段数据中断
         </template>
         <template v-else>数据连续</template>
       </div>
+      <div class="protocol-legend" aria-label="最新一分钟协议流量">
+        <span class="metric reality-metric">
+          <i class="series-dot" aria-hidden="true"></i>
+          <span class="metric-label">Reality</span>
+          <strong>{{ latestPoint ? `${formatBytes(latestPoint.values.reality)}/分钟` : '—' }}</strong>
+        </span>
+        <span class="metric hysteria2-metric">
+          <i class="series-dot hysteria2-dot" aria-hidden="true"></i>
+          <span class="metric-label">Hysteria2</span>
+          <strong>{{ latestPoint ? `${formatBytes(latestPoint.values.hysteria2)}/分钟` : '—' }}</strong>
+        </span>
+      </div>
     </div>
 
-    <div class="protocol-legend" aria-label="最新一分钟协议流量">
-      <span class="metric reality-metric">
-        <i class="series-dot" aria-hidden="true"></i>
-        <span class="metric-label">Reality</span>
-        <strong>{{ formatBytes(latestPoint?.values?.reality || 0) }}/分钟</strong>
-      </span>
-      <span class="metric hysteria2-metric">
-        <i class="series-dot hysteria2-dot" aria-hidden="true"></i>
-        <span class="metric-label">Hysteria2</span>
-        <strong>{{ formatBytes(latestPoint?.values?.hysteria2 || 0) }}/分钟</strong>
-      </span>
-    </div>
+    <IsometricTrafficChart v-if="history?.available && chartPoints.length && chartMode === 'isometric'" :points="points" :range="range" />
 
-    <div v-if="history?.available && chartPoints.length" class="protocol-chart-canvas">
+    <div v-else-if="history?.available && chartPoints.length" class="protocol-chart-canvas">
+      <div class="chart-value-axis" aria-hidden="true">
+        <span :style="{ top: `${top / height * 100}%` }">{{ formatBytes(maximum) }}</span>
+        <span :style="{ top: `${(top + bottom) / 2 / height * 100}%` }">{{ formatBytes(maximum / 2) }}</span>
+        <span :style="{ top: `${bottom / height * 100}%` }">0 B</span>
+      </div>
       <svg
         :viewBox="`0 0 ${width} ${height}`"
         role="img"
@@ -248,15 +309,14 @@ function changeRange(value) {
       </div>
     </div>
 
+    <div v-else-if="initialLoading" class="protocol-chart-loading" role="status" aria-live="polite">
+      <div class="chart-placeholder" aria-hidden="true"><i></i><i></i><i></i></div>
+      <strong>正在读取协议历史</strong>
+      <p>正在获取所选时段的采样记录。</p>
+    </div>
+
     <div v-else class="protocol-chart-empty" role="status" aria-live="polite">
-      <HairlineFigure
-        figure="plot"
-        name="plot"
-        :play="false"
-        theme="auto"
-        :label="emptyFigureLabel"
-        class="empty-figure"
-      />
+      <ChartNoAxesCombined :size="28" aria-hidden="true" />
       <div class="empty-copy">
         <strong>{{ emptyTitle }}</strong>
         <p>{{ emptyDescription }}</p>
@@ -267,17 +327,86 @@ function changeRange(value) {
 
 <style scoped>
 .protocol-chart {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
   color: var(--foreground);
 }
+
+.protocol-chart > * { flex-shrink: 0; }
 
 .protocol-chart-toolbar {
   min-width: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem;
-  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.chart-scope {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chart-scope h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.chart-scope > span {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+
+.chart-mode {
+  display: inline-flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--surface-border, var(--border));
+  border-radius: 9px;
+  background: var(--control-bg, var(--muted));
+}
+
+.chart-mode button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 30px;
+  padding: 0.3rem 0.55rem;
+  border-radius: 6px;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.chart-mode button[aria-pressed='true'] {
+  background: var(--paper-raised);
+  color: var(--foreground);
+  box-shadow: var(--surface-shadow);
+}
+
+.chart-mode button:hover {
+  color: var(--foreground);
+  background: var(--accent);
+}
+
+.protocol-chart-meta {
+  order: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0.8rem 0 0.1rem;
+  margin-top: 0.65rem;
+  border-top: 1px solid var(--surface-border, var(--border));
 }
 
 /* Segmented-control visuals live in globals.css: reka's ToggleGroupItem does
@@ -294,8 +423,8 @@ function changeRange(value) {
   justify-content: flex-end;
   gap: 0.3rem;
   color: var(--muted-foreground);
-  font-size: 0.67rem;
-  line-height: 1.35;
+  font-size: 0.75rem;
+  line-height: 1.5;
   text-align: right;
 }
 
@@ -307,8 +436,7 @@ function changeRange(value) {
   min-width: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 0.9rem;
-  margin-bottom: 0.45rem;
+  gap: 0.4rem 1.25rem;
 }
 
 .metric {
@@ -319,8 +447,8 @@ function changeRange(value) {
 }
 
 .series-dot {
-  width: 0.42rem;
-  height: 0.42rem;
+  width: 0.5rem;
+  height: 0.5rem;
   align-self: center;
   border-radius: 50%;
   background: var(--chart-1);
@@ -333,15 +461,15 @@ function changeRange(value) {
 
 .metric-label {
   color: var(--muted-foreground);
-  font-size: 0.67rem;
+  font-size: 0.75rem;
 }
 
 .metric strong {
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 0.73rem;
-  font-weight: 650;
-  letter-spacing: -0.006em;
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
@@ -349,34 +477,50 @@ function changeRange(value) {
   position: relative;
   min-width: 0;
   overflow: hidden;
-  padding-bottom: 1.25rem;
-  border: 1px solid color-mix(in srgb, var(--border) 64%, transparent);
-  border-radius: 0.35rem;
-  background: color-mix(in srgb, var(--muted) 18%, transparent);
+  padding-bottom: 1.5rem;
 }
 
 .protocol-chart-canvas svg {
-  width: 100%;
-  min-height: 11rem;
+  width: calc(100% - 4rem);
+  height: 17.5rem;
+  margin-left: 4rem;
   display: block;
   overflow: hidden;
   shape-rendering: geometricPrecision;
 }
 
+.chart-value-axis {
+  position: absolute;
+  inset: 0 auto 1.5rem 0;
+  width: 4rem;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.chart-value-axis span {
+  position: absolute;
+  right: 0.4rem;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+
 .chart-grid {
-  stroke: color-mix(in srgb, var(--border) 78%, transparent);
+  stroke: var(--surface-border, var(--border));
   stroke-width: 0.75;
   vector-effect: non-scaling-stroke;
 }
 
 .chart-grid.vertical {
-  stroke-dasharray: 1.5 4.5;
-  opacity: 0.62;
+  stroke-dasharray: 2 5;
+  opacity: 0.25;
 }
 
 .chart-line {
   fill: none;
-  stroke-width: 1.35;
+  stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -405,10 +549,11 @@ function changeRange(value) {
 
 .protocol-chart-axis {
   position: absolute;
-  inset: auto 0.7rem 0.3rem;
-  height: 0.7rem;
+  inset: auto 0 0.3rem 4rem;
+  height: 0.9rem;
   color: var(--muted-foreground);
-  font-size: 0.58rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
@@ -427,26 +572,62 @@ function changeRange(value) {
   transform: translateX(-100%);
 }
 
-.protocol-chart-empty {
-  min-width: 0;
-  min-height: 11rem;
-  display: grid;
-  grid-template-columns: minmax(8.5rem, 0.72fr) minmax(0, 1fr);
+.protocol-chart-loading {
+  display: flex;
+  min-height: 19rem;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: clamp(0.75rem, 3vw, 1.5rem);
-  padding: 0.8rem clamp(0.8rem, 3vw, 1.25rem);
-  border: 1px dashed color-mix(in srgb, var(--border) 80%, transparent);
-  border-radius: 0.35rem;
-  background: color-mix(in srgb, var(--muted) 18%, transparent);
+  gap: 0.6rem;
+  padding: 1.25rem;
+  color: var(--muted-foreground);
+  text-align: center;
 }
 
-.empty-figure {
-  width: min(100%, 12.5rem);
-  min-height: 0;
-  max-height: 8.5rem;
-  justify-self: end;
-  opacity: 0.72;
-  pointer-events: none;
+.chart-placeholder {
+  display: grid;
+  gap: 0.5rem;
+  width: min(13rem, 80%);
+  margin-bottom: 0.4rem;
+}
+
+.chart-placeholder i {
+  height: 9px;
+  border-radius: 4px;
+  background: var(--control-bg, var(--muted));
+}
+
+.chart-placeholder i:nth-child(2) {
+  width: 78%;
+}
+
+.chart-placeholder i:last-child {
+  width: 56%;
+}
+
+.protocol-chart-loading strong {
+  font-size: 0.875rem;
+  font-weight: 550;
+  color: var(--foreground);
+}
+
+.protocol-chart-loading p {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.protocol-chart-empty {
+  min-width: 0;
+  min-height: 19rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem;
+  text-align: center;
+  color: var(--muted-foreground);
 }
 
 .empty-copy {
@@ -455,16 +636,17 @@ function changeRange(value) {
 
 .protocol-chart-empty strong {
   display: block;
-  font-size: 0.78rem;
-  line-height: 1.35;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--foreground);
 }
 
 .protocol-chart-empty p {
   max-width: 25rem;
   margin: 0.32rem 0 0;
   color: var(--muted-foreground);
-  font-size: 0.67rem;
-  line-height: 1.52;
+  font-size: 0.8125rem;
+  line-height: 1.6;
 }
 
 @keyframes rotate {
@@ -473,8 +655,8 @@ function changeRange(value) {
 
 @media (max-width: 620px) {
   .protocol-chart-toolbar {
-    align-items: stretch;
-    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1rem;
   }
 
   .archive-state {
@@ -483,25 +665,18 @@ function changeRange(value) {
   }
 
   .protocol-chart-canvas svg {
-    min-height: 9.25rem;
+    height: 12.5rem;
+  }
+
+  .protocol-chart-loading,
+  .protocol-chart-empty {
+    min-height: 14rem;
   }
 }
 
 @media (max-width: 480px) {
   .protocol-chart-empty {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 0.45rem;
-    padding-block: 0.65rem 0.85rem;
-    text-align: center;
-  }
-
-  .empty-figure {
-    width: min(72%, 10rem);
-    min-height: 0;
-    max-height: 6.5rem;
-    aspect-ratio: 2 / 1;
-    justify-self: center;
+    min-height: 12rem;
   }
 }
 
@@ -514,15 +689,18 @@ function changeRange(value) {
     display: inline;
   }
 
-  .protocol-legend {
-    display: grid;
-    gap: 0.3rem;
+  .protocol-chart-axis span:nth-child(2):not(:last-child) {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .loading-icon {
     animation: none;
+  }
+
+  .chart-mode button {
+    transition: none;
   }
 }
 </style>

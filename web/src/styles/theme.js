@@ -1,7 +1,7 @@
 import { useColorMode } from '@vueuse/core'
 
 const SUPPORTED_MODES = new Set(['light', 'dark', 'auto'])
-const THEME_COLORS = { light: '#f7f7f6', dark: '#0b0b0c' }
+const THEME_COLORS = { light: '#e8edf4', dark: '#171c28' }
 
 function resolveColorMode(mode) {
   if (mode !== 'auto') return mode
@@ -19,7 +19,7 @@ function syncThemeChrome(mode) {
 export const colorMode = useColorMode({
   selector: 'html',
   attribute: 'class',
-  initialValue: 'auto',
+  initialValue: 'dark',
   storageKey: 'hy2panel-theme',
   emitAuto: true,
   onChanged(mode, defaultHandler) {

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { hysteriaToggleHistory, missingRate } from '@/composables/useNodeDraft'
 import {
   AlertTriangle,
@@ -15,6 +15,7 @@ import {
   ShieldAlert
 } from '@lucide/vue'
 import QRCodeGenerator from 'qrcode'
+import TicketPrint from '@/components/TicketPrint.vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import {
   AlertDialog,
@@ -50,16 +51,18 @@ import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 
 const props = defineProps({
+  protocol: { type: String, default: 'reality', validator: value => ['reality', 'hysteria2'].includes(value) },
   form: { type: Object, required: true },
   links: { type: Object, default: () => ({}) },
   meta: { type: Object, default: () => ({}) },
   saving: { type: Boolean, default: false },
   dirty: { type: Boolean, default: undefined },
   conflict: { type: Boolean, default: false },
-  copied: { type: String, default: '' }
+  copied: { type: String, default: '' },
+  embedded: { type: Boolean, default: false }
 })
 
-const emit = defineEmits(['save', 'copy'])
+const emit = defineEmits(['save', 'copy', 'back', 'incomplete-hysteria'])
 
 const realityAdvancedOpen = ref(false)
 const hysteriaAdvancedOpen = ref(false)
@@ -73,6 +76,10 @@ const credentialProtocol = ref('')
 const qrDataUrl = ref('')
 const qrLoading = ref(false)
 const qrError = ref('')
+const receiptPrinted = ref(false)
+const incompleteOtherDraft = ref(false)
+const formElement = ref(null)
+let focusFrame = null
 let qrRevision = 0
 
 const realityName = computed(() => props.meta?.reality_name || 'VLESS Reality')
@@ -83,6 +90,13 @@ const conflict = computed(() => props.conflict || history.value.conflict.value)
 const saveDisabled = computed(() => props.saving || conflict.value || props.dirty === false)
 const credentialLink = computed(() => credentialProtocol.value ? (props.links?.[credentialProtocol.value] || '') : '')
 const credentialName = computed(() => credentialProtocol.value === 'reality' ? realityName.value : hysteria2Name.value)
+const credentialEndpoint = computed(() => {
+  try {
+    return new URL(credentialLink.value).host || '—'
+  } catch {
+    return '—'
+  }
+})
 const pendingDisableName = computed(() => pendingDisable.value === 'reality' ? 'Reality' : 'Hysteria2')
 
 const saveState = computed(() => {
@@ -177,7 +191,7 @@ async function generateQr() {
   try {
     const dataUrl = await QRCodeGenerator.toDataURL(link, {
       width: 320,
-      margin: 2,
+      margin: 4,
       errorCorrectionLevel: 'M',
       color: { dark: '#1d1d1f', light: '#ffffff' }
     })
@@ -198,30 +212,48 @@ async function generateQr() {
 
 function openCredentials(protocol) {
   if (!props.links?.[protocol]) return
+  if (credentialDialogOpen.value && credentialProtocol.value === protocol) return
   invalidateQr()
+  receiptPrinted.value = false
   credentialProtocol.value = protocol
   credentialDialogOpen.value = true
-  void generateQr()
 }
 
 function handleCredentialDialog(open) {
+  if (credentialDialogOpen.value === open) return
   credentialDialogOpen.value = open
-  if (open) {
-    void generateQr()
-    return
-  }
+  if (open) return
   invalidateQr()
   credentialProtocol.value = ''
+  receiptPrinted.value = false
 }
 
-function handleSubmit(event) {
+function focusCredentialTitle(event) {
+  event.preventDefault()
+  document.querySelector('.credential-title')?.focus({ preventScroll: true })
+}
+
+async function focusMissingRate() {
+  const missing = rateFields.find(field => missingRate(props.form.hysteria2, field.key))
+  if (!missing) return
+  hysteriaAdvancedOpen.value = true
+  await nextTick()
+  // Reka makes the collapsible fields focusable on its next layout frame.
+  if (focusFrame !== null) cancelAnimationFrame(focusFrame)
+  focusFrame = requestAnimationFrame(() => {
+    focusFrame = null
+    formElement.value?.elements.namedItem(missing.id)?.focus()
+  })
+}
+
+defineExpose({ focusMissingRate })
+
+function handleSubmit() {
   if (saveDisabled.value) return
   const missing = rateFields.find(field => missingRate(props.form.hysteria2, field.key))
   if (missing) {
-    const formElement = event.currentTarget
-    hysteriaAdvancedOpen.value = true
-    // Collapsible mounts its inputs after the Vue update; focus once they are visible.
-    requestAnimationFrame(() => formElement.elements.namedItem(missing.id)?.focus())
+    if (props.protocol === 'hysteria2') void focusMissingRate()
+    else incompleteOtherDraft.value = true
     return
   }
   showRealityPrivateKey.value = false
@@ -230,9 +262,9 @@ function handleSubmit(event) {
   emit('save')
 }
 
-watch(() => [props.links?.reality, props.links?.hysteria2], () => {
-  if (!credentialDialogOpen.value) return
-  if (!credentialLink.value) {
+watch([credentialDialogOpen, credentialLink], ([open, link]) => {
+  if (!open) return
+  if (!link) {
     handleCredentialDialog(false)
     return
   }
@@ -258,44 +290,31 @@ watch(() => props.saving, saving => {
   if (credentialDialogOpen.value) handleCredentialDialog(false)
 })
 
-onBeforeUnmount(invalidateQr)
+onBeforeUnmount(() => {
+  invalidateQr()
+  if (focusFrame !== null) cancelAnimationFrame(focusFrame)
+})
 </script>
 
 <template>
-  <form class="nodes" @submit.prevent="handleSubmit">
+  <form ref="formElement" class="nodes" @submit.prevent="handleSubmit">
+    <div class="node-fields">
+    <header v-if="!embedded" class="page-head">
+      <button type="button" class="back-link" @click="emit('back')">← 返回设备接入</button>
+      <h1>线路设置</h1>
+      <p class="page-note">修改当前线路的接入参数。</p>
+    </header>
+
     <Alert v-if="conflict" variant="destructive" class="nodes-alert">
       <AlertTriangle />
       <AlertTitle>节点配置已在其他会话中更新</AlertTitle>
       <AlertDescription>请刷新页面确认最新设置后再修改，当前草稿不会覆盖远端配置。</AlertDescription>
     </Alert>
 
-    <section class="group">
-      <h2>接入地址</h2>
-      <div class="group-card pad">
-        <Field class="field">
-          <FieldLabel for="node-public-host">节点公网地址</FieldLabel>
-          <Input
-            id="node-public-host"
-            v-model="form.public_host"
-            autocomplete="off"
-            spellcheck="false"
-            placeholder="203.0.113.10 或 node.example.com"
-            aria-label="节点公网地址"
-            :disabled="saving"
-            required
-            @blur="trimField(form, 'public_host')"
-          />
-          <FieldDescription>只填主机部分，不带协议和端口。Reality 客户端从此地址连接，Hysteria2 使用证书域名。</FieldDescription>
-        </Field>
-      </div>
-    </section>
-
-    <div class="protocol-grid">
-      <section class="group">
-        <div class="group-card">
+      <section v-if="protocol === 'reality'" class="protocol-settings" aria-labelledby="edit-reality-heading">
           <header class="proto-head">
             <div class="proto-title">
-              <h3>{{ realityName }}</h3>
+              <h3 id="edit-reality-heading" tabindex="-1">{{ realityName }}</h3>
               <small class="tnum">TCP · 端口 {{ form.reality.port || '—' }}</small>
             </div>
             <div class="proto-state">
@@ -313,6 +332,21 @@ onBeforeUnmount(invalidateQr)
           </header>
 
           <div class="proto-body">
+            <Field class="field">
+              <FieldLabel for="node-public-host">节点公网地址</FieldLabel>
+              <Input
+                id="node-public-host"
+                v-model="form.public_host"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="203.0.113.10 或 node.example.com"
+                aria-label="节点公网地址"
+                :disabled="saving"
+                required
+                @blur="trimField(form, 'public_host')"
+              />
+              <FieldDescription>Reality 客户端连接此地址。只填主机名或 IP，不带协议和端口。</FieldDescription>
+            </Field>
             <Field class="field">
               <FieldLabel for="reality-port">TCP 端口</FieldLabel>
               <Input id="reality-port" :model-value="form.reality.port" type="number" min="1" max="65535" inputmode="numeric" aria-label="TCP 端口" :disabled="saving" :required="form.reality.enabled" @update:model-value="updateNumber(form.reality, 'port', $event)" />
@@ -371,14 +405,12 @@ onBeforeUnmount(invalidateQr)
               <QrCode />{{ links?.reality ? '打开凭据' : '暂无凭据' }}
             </Button>
           </footer>
-        </div>
       </section>
 
-      <section class="group">
-        <div class="group-card">
+      <section v-else class="protocol-settings" aria-labelledby="edit-hysteria2-heading">
           <header class="proto-head">
             <div class="proto-title">
-              <h3>{{ hysteria2Name }}</h3>
+              <h3 id="edit-hysteria2-heading" tabindex="-1">{{ hysteria2Name }}</h3>
               <small class="tnum">UDP · 端口 {{ form.hysteria2.port || '—' }}</small>
             </div>
             <div class="proto-state">
@@ -484,8 +516,16 @@ onBeforeUnmount(invalidateQr)
               <QrCode />{{ links?.hysteria2 ? '打开凭据' : '暂无凭据' }}
             </Button>
           </footer>
-        </div>
       </section>
+
+    <Alert v-if="incompleteOtherDraft" variant="warning" class="nodes-alert">
+      <AlertTriangle />
+      <AlertTitle>Hysteria2 草稿有未填写的带宽</AlertTitle>
+      <AlertDescription>
+        两条线路的修改都会保留，补全带宽后再保存。
+        <Button type="button" variant="link" class="draft-repair" @click="emit('incomplete-hysteria')">补全 Hysteria2 草稿</Button>
+      </AlertDescription>
+    </Alert>
     </div>
 
     <div class="save-bar" :data-tone="saveState.tone" role="region" aria-label="保存节点配置">
@@ -509,21 +549,29 @@ onBeforeUnmount(invalidateQr)
   </AlertDialog>
 
   <Dialog :open="credentialDialogOpen" @update:open="handleCredentialDialog">
-    <DialogContent v-if="credentialDialogOpen && credentialProtocol" class="credential-dialog">
+    <DialogContent v-if="credentialDialogOpen && credentialProtocol" class="credential-dialog" @open-auto-focus="focusCredentialTitle">
       <DialogHeader>
-        <DialogTitle>{{ credentialName }} 客户端凭据</DialogTitle>
-        <DialogDescription>在受信任的客户端中扫码，或复制链接导入。</DialogDescription>
+        <DialogTitle class="credential-title" tabindex="-1">{{ credentialName }} 客户端凭据</DialogTitle>
+        <DialogDescription class="credential-description">在受信任的客户端中扫码，或复制链接导入。</DialogDescription>
       </DialogHeader>
       <div class="credential-grid">
-        <section class="qr-panel" aria-live="polite">
-          <div v-if="qrLoading" class="qr-state"><Spinner label="正在生成客户端二维码" /><span>正在本地生成…</span></div>
-          <div v-else-if="qrError" class="qr-state qr-error"><QrCode /><span>{{ qrError }}</span></div>
-          <img v-else-if="qrDataUrl" :src="qrDataUrl" :alt="`${credentialName} 客户端二维码`" />
-          <div v-else class="qr-state"><QrCode /><span>暂无二维码</span></div>
+        <section class="credential-paper">
+          <div v-if="qrLoading" class="qr-state" role="status"><Spinner label="正在生成客户端二维码" /><span>正在本地生成…</span></div>
+          <div v-else-if="qrError" class="qr-state qr-error" role="status"><QrCode /><span>{{ qrError }}</span></div>
+          <TicketPrint
+            v-else-if="qrDataUrl"
+            :src="qrDataUrl"
+            :name="credentialName"
+            :protocol="credentialProtocol === 'reality' ? 'VLESS Reality' : 'Hysteria2'"
+            :endpoint="credentialEndpoint"
+            :animate="!receiptPrinted"
+            @ready="receiptPrinted = true"
+          />
+          <div v-else class="qr-state" role="status"><QrCode /><span>暂无二维码</span></div>
         </section>
         <section class="link-panel">
           <div class="link-heading"><Link2 aria-hidden="true" /><strong>导入链接</strong></div>
-          <Textarea :model-value="credentialLink" readonly rows="6" class="credential-link" :aria-label="`${credentialName} 客户端链接`" @focus="$event.target.select()" />
+          <Textarea :model-value="credentialLink" readonly rows="3" class="credential-link" :aria-label="`${credentialName} 客户端链接`" @focus="$event.target.select()" />
           <Button type="button" class="copy-button" @click="emit('copy', credentialProtocol)"><Check v-if="copied === credentialProtocol" /><Clipboard v-else />{{ copied === credentialProtocol ? '已复制' : '复制链接' }}</Button>
         </section>
       </div>
@@ -537,37 +585,28 @@ onBeforeUnmount(invalidateQr)
 .nodes {
   display: grid;
   min-width: 0;
-  gap: 1rem;
+  min-height: 0;
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr) auto;
+  font-size: 14px;
+}
+
+.node-fields {
+  display: grid;
+  align-content: start;
+  min-height: 0;
+  gap: 18px;
+  overflow-y: auto;
+  padding: 24px;
+  scroll-padding-block: 24px;
 }
 
 .nodes-alert {
   margin: 0;
 }
 
-.group,
-.protocol-grid > .group {
+.protocol-settings {
   min-width: 0;
-}
-
-.group h2 {
-  margin: 0 0 0.4rem 0.2rem;
-  color: var(--muted-foreground);
-  font-size: 0.7rem;
-  font-weight: 650;
-  letter-spacing: 0.015em;
-}
-
-.group-card {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  background: var(--card);
-  box-shadow: 0 1px 2px color-mix(in srgb, var(--foreground) 4%, transparent);
-}
-
-.group-card.pad {
-  padding: 0.85rem 1rem;
 }
 
 .field {
@@ -584,8 +623,9 @@ onBeforeUnmount(invalidateQr)
 
 .field :deep([data-slot='field-description']),
 .field > [data-slot='field-description'] {
+  margin: 0;
   color: var(--muted-foreground);
-  font-size: 0.67rem;
+  font-size: 0.75rem;
   line-height: 1.45;
 }
 
@@ -597,29 +637,17 @@ onBeforeUnmount(invalidateQr)
 
 .field :deep(input[readonly]) {
   color: var(--muted-foreground);
-  background: color-mix(in srgb, var(--muted) 72%, var(--card));
+  background: var(--control-bg, var(--paper-sunk));
 }
 
 .field .mono :deep(input),
 .field :deep(input.mono) {
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
 }
 
 .danger-help {
   color: color-mix(in srgb, var(--destructive) 70%, var(--muted-foreground));
-}
-
-.protocol-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 0.85rem;
-  min-width: 0;
-}
-
-.protocol-grid .group h2 {
-  display: none;
 }
 
 .proto-head {
@@ -648,7 +676,7 @@ onBeforeUnmount(invalidateQr)
   display: block;
   margin-top: 0.15rem;
   color: var(--muted-foreground);
-  font-size: 0.66rem;
+  font-size: 0.75rem;
 }
 
 .proto-state {
@@ -670,7 +698,7 @@ onBeforeUnmount(invalidateQr)
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 0.6rem;
-  background: color-mix(in srgb, var(--muted) 36%, var(--card));
+  background: var(--control-bg, var(--paper-sunk));
 }
 
 .advanced-trigger {
@@ -700,7 +728,7 @@ onBeforeUnmount(invalidateQr)
 
 .advanced-copy small {
   color: var(--muted-foreground);
-  font-size: 0.63rem;
+  font-size: 0.75rem;
   font-weight: 400;
 }
 
@@ -744,7 +772,7 @@ onBeforeUnmount(invalidateQr)
   height: 1.85rem;
   padding-inline: 0.5rem;
   color: var(--muted-foreground);
-  font-size: 0.67rem;
+  font-size: 0.75rem;
   transform: translateY(-50%);
 }
 
@@ -754,9 +782,8 @@ onBeforeUnmount(invalidateQr)
   justify-content: space-between;
   gap: 0.7rem;
   min-width: 0;
-  padding: 0.7rem 1rem;
+  padding: 20px 0;
   border-top: 1px solid var(--border);
-  background: color-mix(in srgb, var(--muted) 48%, var(--card));
 }
 
 .foot-copy {
@@ -773,15 +800,14 @@ onBeforeUnmount(invalidateQr)
 
 .foot-copy small {
   color: var(--muted-foreground);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .save-bar {
-  position: sticky;
+  position: relative;
   z-index: 20;
-  bottom: 0.75rem;
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -789,10 +815,10 @@ onBeforeUnmount(invalidateQr)
   padding: 0.55rem 0.65rem;
   border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--card) 94%, transparent);
+  background: var(--overlay-bg, var(--paper-raised));
   box-shadow: 0 8px 24px color-mix(in srgb, var(--foreground) 10%, transparent);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .save-icon {
@@ -830,7 +856,7 @@ onBeforeUnmount(invalidateQr)
 
 .save-copy small {
   color: var(--muted-foreground);
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
@@ -839,49 +865,62 @@ onBeforeUnmount(invalidateQr)
   min-width: 8.5rem;
 }
 
-.credential-dialog {
+:global(.credential-dialog) {
   width: calc(100% - 1.5rem);
-  max-width: 42rem;
+  max-width: 35rem;
   max-height: calc(100dvh - 1.5rem);
   overflow-y: auto;
+  border: 1px solid var(--surface-border, var(--rule));
+  border-radius: 20px;
+  background: var(--overlay-bg, var(--paper-raised));
+  animation: none !important;
+}
+
+:global(.credential-title) {
+  padding-right: 24px;
+}
+
+:global(.credential-title:focus) {
+  outline: none;
+}
+
+:global(.credential-description) {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.credential-warning :deep(h5) {
+  margin: 0;
 }
 
 .credential-grid {
   display: grid;
-  grid-template-columns: minmax(11rem, 0.75fr) minmax(0, 1.25fr);
-  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
 }
 
-.qr-panel,
 .link-panel {
   min-width: 0;
   border: 1px solid var(--border);
   border-radius: 0.65rem;
-  background: color-mix(in srgb, var(--muted) 52%, var(--card));
+  background: var(--control-bg, var(--paper-sunk));
 }
 
-.qr-panel {
+.credential-paper {
   display: grid;
-  min-height: 14rem;
-  padding: 0.8rem;
+  min-width: 0;
   place-items: center;
-}
-
-.qr-panel img {
-  display: block;
-  width: min(12.5rem, 100%);
-  aspect-ratio: 1;
-  padding: 0.35rem;
-  border-radius: 0.45rem;
-  background: #fff;
 }
 
 .qr-state {
   display: grid;
   justify-items: center;
+  align-content: center;
+  min-height: 25rem;
   gap: 0.5rem;
   color: var(--muted-foreground);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   text-align: center;
 }
 
@@ -916,14 +955,15 @@ onBeforeUnmount(invalidateQr)
 }
 
 .credential-link {
-  min-height: 7.5rem;
+  min-height: 5.75rem;
   resize: none;
   overflow-wrap: anywhere;
   word-break: break-all;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   line-height: 1.5;
-  background: var(--card);
+  color: var(--ink);
+  background: var(--control-bg, var(--paper-sunk));
 }
 
 .copy-button {
@@ -931,34 +971,9 @@ onBeforeUnmount(invalidateQr)
   margin-top: auto;
 }
 
-@media (max-width: 900px) {
-  .protocol-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .save-bar {
-    bottom: calc(4.75rem + env(safe-area-inset-bottom));
-  }
-}
-
 @media (max-width: 580px) {
-  .nodes {
-    gap: 0.8rem;
-  }
-
-  .group-card.pad,
-  .proto-head,
-  .proto-body,
-  .proto-foot {
-    padding-inline: 0.8rem;
-  }
-
   .credential-grid {
     grid-template-columns: 1fr;
-  }
-
-  .qr-panel {
-    min-height: 11.5rem;
   }
 
   .save-bar {
@@ -970,6 +985,13 @@ onBeforeUnmount(invalidateQr)
     grid-column: 1 / -1;
     width: 100%;
     min-width: 0;
+  }
+}
+
+@media (max-width: 380px) {
+  :global(.credential-dialog) {
+    width: calc(100% - 1rem);
+    padding: 16px;
   }
 }
 
@@ -1000,16 +1022,42 @@ onBeforeUnmount(invalidateQr)
     padding-right: 2.65rem;
   }
 
-  .secret-toggle {
-    width: 1.9rem;
-    padding: 0;
-    font-size: 0;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .advanced-chevron {
     transition: none;
   }
+}
+
+/* The editor shares the same compact form vocabulary as the workspaces. */
+.page-head { display: grid; gap: 8px; padding-bottom: 20px; border-bottom: 1px solid var(--rule); }
+.page-head h1 { font-size: 24px; }
+.page-note { margin: 0; max-width: 65ch; font-size: 13px; color: var(--ink-soft); }
+.back-link { justify-self: start; margin-bottom: 6px; color: var(--primary); font-size: 13px; text-underline-offset: 4px; }
+.back-link:hover { text-decoration: underline; }
+.proto-head { padding: 0 0 20px; border-bottom-color: var(--surface-border, var(--rule)); }
+.proto-title h3 { scroll-margin-top: 20px; }
+.proto-title h3 { font-size: 16px; }
+.proto-title small { font-size: 12px; }
+.proto-body { gap: 20px; padding: 24px 0; }
+.field :deep([data-slot='field-label']) { font-size: 13px; }
+.field :deep([data-slot='field-description']) { font-size: 12px; line-height: 1.6; }
+.field :deep(input), .field :deep(select) { min-height: 39px; font-size: 13px; color: var(--ink); border-color: var(--input); background: var(--control-bg, var(--paper-sunk)); }
+.advanced { border: 0; border-top: 1px solid var(--rule); border-radius: 0; background: transparent; }
+.advanced-content { border: 0; padding: 16px 0 0; background: transparent; }
+.advanced-trigger { padding-inline: 0; }
+.advanced-copy strong { font-size: 13px; }
+.advanced-copy small, .foot-copy small, .save-copy small, .secret-toggle, .qr-state, .credential-link { font-size: 12px; }
+.save-bar { margin: 0 24px 24px; border: 1px solid var(--surface-border, var(--rule-strong)); border-radius: 12px; background: var(--overlay-bg, var(--paper-raised)); box-shadow: var(--surface-shadow); backdrop-filter: none; -webkit-backdrop-filter: none; padding: 14px; }
+.save-copy strong { font-size: 13px; }
+.save-bar[data-tone='danger'] { border-color: var(--stamp); }
+.draft-repair { display: block; height: auto; padding: 8px 0 0; }
+@media (max-width: 420px) {
+  .node-fields { padding: 20px 16px; scroll-padding-block: 20px; }
+  .save-bar { margin: 0 16px calc(20px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 390px) {
+  .secret-toggle { width: 1.9rem; padding: 0; font-size: 0; }
 }
 </style>

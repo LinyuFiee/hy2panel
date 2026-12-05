@@ -1,0 +1,1477 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T11:34:34.606Z",
+  "title": "Design System: hy2panel",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "canonical": "#4766ad",
+        "displayName": "Light Action Blue",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0236 264.83)",
+          "oklch(26.43% 0.0646 264.83)",
+          "oklch(37.86% 0.0975 264.83)",
+          "oklch(49.29% 0.1158 264.83)",
+          "oklch(60.71% 0.1158 264.83)",
+          "oklch(72.14% 0.0975 264.83)",
+          "oklch(83.57% 0.0646 264.83)",
+          "oklch(95.00% 0.0236 264.83)"
+        ]
+      },
+      "dark-primary": {
+        "canonical": "#a5bcef",
+        "displayName": "Dark Action Blue",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0154 265.77)",
+          "oklch(26.43% 0.0422 265.77)",
+          "oklch(37.86% 0.0636 265.77)",
+          "oklch(49.29% 0.0756 265.77)",
+          "oklch(60.71% 0.0756 265.77)",
+          "oklch(72.14% 0.0636 265.77)",
+          "oklch(83.57% 0.0422 265.77)",
+          "oklch(95.00% 0.0154 265.77)"
+        ]
+      },
+      "paper": {
+        "canonical": "#e8edf4",
+        "displayName": "Light Page Ground",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0022 256.70)",
+          "oklch(26.43% 0.0059 256.70)",
+          "oklch(37.86% 0.0090 256.70)",
+          "oklch(49.29% 0.0106 256.70)",
+          "oklch(60.71% 0.0106 256.70)",
+          "oklch(72.14% 0.0090 256.70)",
+          "oklch(83.57% 0.0059 256.70)",
+          "oklch(95.00% 0.0022 256.70)"
+        ]
+      },
+      "dark-paper": {
+        "canonical": "#171c28",
+        "displayName": "Dark Page Ground",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0049 266.92)",
+          "oklch(26.43% 0.0135 266.92)",
+          "oklch(37.86% 0.0203 266.92)",
+          "oklch(49.29% 0.0241 266.92)",
+          "oklch(60.71% 0.0241 266.92)",
+          "oklch(72.14% 0.0203 266.92)",
+          "oklch(83.57% 0.0135 266.92)",
+          "oklch(95.00% 0.0049 266.92)"
+        ]
+      },
+      "window-bg": {
+        "canonical": "rgb(236 241 249 / 78%)",
+        "displayName": "Light Glass Window",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0024 259.82 / 0.78)",
+          "oklch(26.43% 0.0066 259.82 / 0.78)",
+          "oklch(37.86% 0.0099 259.82 / 0.78)",
+          "oklch(49.29% 0.0118 259.82 / 0.78)",
+          "oklch(60.71% 0.0118 259.82 / 0.78)",
+          "oklch(72.14% 0.0099 259.82 / 0.78)",
+          "oklch(83.57% 0.0066 259.82 / 0.78)",
+          "oklch(95.00% 0.0024 259.82 / 0.78)"
+        ]
+      },
+      "dark-window-bg": {
+        "canonical": "rgb(18 23 34 / 62%)",
+        "displayName": "Dark Glass Window",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0047 265.47 / 0.62)",
+          "oklch(26.43% 0.0128 265.47 / 0.62)",
+          "oklch(37.86% 0.0193 265.47 / 0.62)",
+          "oklch(49.29% 0.0229 265.47 / 0.62)",
+          "oklch(60.71% 0.0229 265.47 / 0.62)",
+          "oklch(72.14% 0.0193 265.47 / 0.62)",
+          "oklch(83.57% 0.0128 265.47 / 0.62)",
+          "oklch(95.00% 0.0047 265.47 / 0.62)"
+        ]
+      },
+      "panel-bg": {
+        "canonical": "rgb(241 244 251 / 49%)",
+        "displayName": "Light Task Group",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0020 267.36 / 0.49)",
+          "oklch(26.43% 0.0054 267.36 / 0.49)",
+          "oklch(37.86% 0.0082 267.36 / 0.49)",
+          "oklch(49.29% 0.0097 267.36 / 0.49)",
+          "oklch(60.71% 0.0097 267.36 / 0.49)",
+          "oklch(72.14% 0.0082 267.36 / 0.49)",
+          "oklch(83.57% 0.0054 267.36 / 0.49)",
+          "oklch(95.00% 0.0020 267.36 / 0.49)"
+        ]
+      },
+      "dark-panel-bg": {
+        "canonical": "rgb(35 42 56 / 25%)",
+        "displayName": "Dark Task Group",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0055 263.98 / 0.25)",
+          "oklch(26.43% 0.0152 263.98 / 0.25)",
+          "oklch(37.86% 0.0229 263.98 / 0.25)",
+          "oklch(49.29% 0.0272 263.98 / 0.25)",
+          "oklch(60.71% 0.0272 263.98 / 0.25)",
+          "oklch(72.14% 0.0229 263.98 / 0.25)",
+          "oklch(83.57% 0.0152 263.98 / 0.25)",
+          "oklch(95.00% 0.0055 263.98 / 0.25)"
+        ]
+      },
+      "paper-raised": {
+        "canonical": "rgb(255 255 255 / 73%)",
+        "displayName": "Light Inner Surface",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 0.00 / 0.73)",
+          "oklch(26.43% 0.0000 0.00 / 0.73)",
+          "oklch(37.86% 0.0000 0.00 / 0.73)",
+          "oklch(49.29% 0.0000 0.00 / 0.73)",
+          "oklch(60.71% 0.0000 0.00 / 0.73)",
+          "oklch(72.14% 0.0000 0.00 / 0.73)",
+          "oklch(83.57% 0.0000 0.00 / 0.73)",
+          "oklch(95.00% 0.0000 0.00 / 0.73)"
+        ]
+      },
+      "dark-paper-raised": {
+        "canonical": "rgb(14 19 28 / 26%)",
+        "displayName": "Dark Inner Surface",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0040 261.97 / 0.26)",
+          "oklch(26.43% 0.0110 261.97 / 0.26)",
+          "oklch(37.86% 0.0166 261.97 / 0.26)",
+          "oklch(49.29% 0.0197 261.97 / 0.26)",
+          "oklch(60.71% 0.0197 261.97 / 0.26)",
+          "oklch(72.14% 0.0166 261.97 / 0.26)",
+          "oklch(83.57% 0.0110 261.97 / 0.26)",
+          "oklch(95.00% 0.0040 261.97 / 0.26)"
+        ]
+      },
+      "dark-control-bg": {
+        "canonical": "rgb(213 224 255 / 7%)",
+        "displayName": "Dark Control Ground",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0088 270.01 / 0.07)",
+          "oklch(26.43% 0.0241 270.01 / 0.07)",
+          "oklch(37.86% 0.0364 270.01 / 0.07)",
+          "oklch(49.29% 0.0432 270.01 / 0.07)",
+          "oklch(60.71% 0.0432 270.01 / 0.07)",
+          "oklch(72.14% 0.0364 270.01 / 0.07)",
+          "oklch(83.57% 0.0241 270.01 / 0.07)",
+          "oklch(95.00% 0.0088 270.01 / 0.07)"
+        ]
+      },
+      "dark-overlay-bg": {
+        "canonical": "#202532",
+        "displayName": "Solid Dark Overlay",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0051 268.28)",
+          "oklch(26.43% 0.0139 268.28)",
+          "oklch(37.86% 0.0210 268.28)",
+          "oklch(49.29% 0.0249 268.28)",
+          "oklch(60.71% 0.0249 268.28)",
+          "oklch(72.14% 0.0210 268.28)",
+          "oklch(83.57% 0.0139 268.28)",
+          "oklch(95.00% 0.0051 268.28)"
+        ]
+      },
+      "dark-ink": {
+        "canonical": "#eef2fb",
+        "displayName": "Primary Dark Theme Text",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0026 266.70)",
+          "oklch(26.43% 0.0070 266.70)",
+          "oklch(37.86% 0.0106 266.70)",
+          "oklch(49.29% 0.0125 266.70)",
+          "oklch(60.71% 0.0125 266.70)",
+          "oklch(72.14% 0.0106 266.70)",
+          "oklch(83.57% 0.0070 266.70)",
+          "oklch(95.00% 0.0026 266.70)"
+        ]
+      },
+      "dark-ink-faint": {
+        "canonical": "#b4bfd2",
+        "displayName": "Supporting Dark Theme Text",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0059 261.46)",
+          "oklch(26.43% 0.0161 261.46)",
+          "oklch(37.86% 0.0243 261.46)",
+          "oklch(49.29% 0.0289 261.46)",
+          "oklch(60.71% 0.0289 261.46)",
+          "oklch(72.14% 0.0243 261.46)",
+          "oklch(83.57% 0.0161 261.46)",
+          "oklch(95.00% 0.0059 261.46)"
+        ]
+      },
+      "success": {
+        "canonical": "#216344",
+        "displayName": "Light Confirmed State",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0169 159.51)",
+          "oklch(26.43% 0.0461 159.51)",
+          "oklch(37.86% 0.0696 159.51)",
+          "oklch(49.29% 0.0826 159.51)",
+          "oklch(60.71% 0.0826 159.51)",
+          "oklch(72.14% 0.0696 159.51)",
+          "oklch(83.57% 0.0461 159.51)",
+          "oklch(95.00% 0.0169 159.51)"
+        ]
+      },
+      "dark-success": {
+        "canonical": "#a0e3be",
+        "displayName": "Dark Confirmed State",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0170 159.77)",
+          "oklch(26.43% 0.0466 159.77)",
+          "oklch(37.86% 0.0702 159.77)",
+          "oklch(49.29% 0.0834 159.77)",
+          "oklch(60.71% 0.0834 159.77)",
+          "oklch(72.14% 0.0702 159.77)",
+          "oklch(83.57% 0.0466 159.77)",
+          "oklch(95.00% 0.0170 159.77)"
+        ]
+      },
+      "danger": {
+        "canonical": "#a52e40",
+        "displayName": "Light Danger and Failure",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0309 16.58)",
+          "oklch(26.43% 0.0844 16.58)",
+          "oklch(37.86% 0.1274 16.58)",
+          "oklch(49.29% 0.1512 16.58)",
+          "oklch(60.71% 0.1512 16.58)",
+          "oklch(72.14% 0.1274 16.58)",
+          "oklch(83.57% 0.0844 16.58)",
+          "oklch(95.00% 0.0309 16.58)"
+        ]
+      },
+      "dark-danger": {
+        "canonical": "#ffacb6",
+        "displayName": "Dark Danger and Failure",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0196 11.52)",
+          "oklch(26.43% 0.0537 11.52)",
+          "oklch(37.86% 0.0810 11.52)",
+          "oklch(49.29% 0.0962 11.52)",
+          "oklch(60.71% 0.0962 11.52)",
+          "oklch(72.14% 0.0810 11.52)",
+          "oklch(83.57% 0.0537 11.52)",
+          "oklch(95.00% 0.0196 11.52)"
+        ]
+      },
+      "warning": {
+        "canonical": "#785112",
+        "displayName": "Light Attention",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0182 73.75)",
+          "oklch(26.43% 0.0497 73.75)",
+          "oklch(37.86% 0.0750 73.75)",
+          "oklch(49.29% 0.0891 73.75)",
+          "oklch(60.71% 0.0891 73.75)",
+          "oklch(72.14% 0.0750 73.75)",
+          "oklch(83.57% 0.0497 73.75)",
+          "oklch(95.00% 0.0182 73.75)"
+        ]
+      },
+      "dark-warning": {
+        "canonical": "#f1c98c",
+        "displayName": "Dark Attention",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0180 77.64)",
+          "oklch(26.43% 0.0493 77.64)",
+          "oklch(37.86% 0.0744 77.64)",
+          "oklch(49.29% 0.0883 77.64)",
+          "oklch(60.71% 0.0883 77.64)",
+          "oklch(72.14% 0.0744 77.64)",
+          "oklch(83.57% 0.0493 77.64)",
+          "oklch(95.00% 0.0180 77.64)"
+        ]
+      },
+      "chart-reality": {
+        "canonical": "#476eaf",
+        "displayName": "Light Reality Blue",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0223 260.11)",
+          "oklch(26.43% 0.0610 260.11)",
+          "oklch(37.86% 0.0921 260.11)",
+          "oklch(49.29% 0.1093 260.11)",
+          "oklch(60.71% 0.1093 260.11)",
+          "oklch(72.14% 0.0921 260.11)",
+          "oklch(83.57% 0.0610 260.11)",
+          "oklch(95.00% 0.0223 260.11)"
+        ]
+      },
+      "dark-chart-reality": {
+        "canonical": "#92b2f0",
+        "displayName": "Dark Reality Blue",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0193 263.19)",
+          "oklch(26.43% 0.0527 263.19)",
+          "oklch(37.86% 0.0795 263.19)",
+          "oklch(49.29% 0.0944 263.19)",
+          "oklch(60.71% 0.0944 263.19)",
+          "oklch(72.14% 0.0795 263.19)",
+          "oklch(83.57% 0.0527 263.19)",
+          "oklch(95.00% 0.0193 263.19)"
+        ]
+      },
+      "chart-hysteria2": {
+        "canonical": "#a56822",
+        "displayName": "Light Hysteria2 Orange",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0226 64.90)",
+          "oklch(26.43% 0.0619 64.90)",
+          "oklch(37.86% 0.0935 64.90)",
+          "oklch(49.29% 0.1109 64.90)",
+          "oklch(60.71% 0.1109 64.90)",
+          "oklch(72.14% 0.0935 64.90)",
+          "oklch(83.57% 0.0619 64.90)",
+          "oklch(95.00% 0.0226 64.90)"
+        ]
+      },
+      "dark-chart-hysteria2": {
+        "canonical": "#e6b478",
+        "displayName": "Dark Hysteria2 Orange",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0193 70.83)",
+          "oklch(26.43% 0.0527 70.83)",
+          "oklch(37.86% 0.0796 70.83)",
+          "oklch(49.29% 0.0944 70.83)",
+          "oklch(60.71% 0.0944 70.83)",
+          "oklch(72.14% 0.0796 70.83)",
+          "oklch(83.57% 0.0527 70.83)",
+          "oklch(95.00% 0.0193 70.83)"
+        ]
+      },
+      "primary-hover": {
+        "canonical": "#365491",
+        "displayName": "Primary Hover",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0212 263.07)",
+          "oklch(26.43% 0.0581 263.07)",
+          "oklch(37.86% 0.0877 263.07)",
+          "oklch(49.29% 0.1041 263.07)",
+          "oklch(60.71% 0.1041 263.07)",
+          "oklch(72.14% 0.0877 263.07)",
+          "oklch(83.57% 0.0581 263.07)",
+          "oklch(95.00% 0.0212 263.07)"
+        ]
+      },
+      "primary-foreground": {
+        "canonical": "#ffffff",
+        "displayName": "Primary Foreground",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 0.00)",
+          "oklch(26.43% 0.0000 0.00)",
+          "oklch(37.86% 0.0000 0.00)",
+          "oklch(49.29% 0.0000 0.00)",
+          "oklch(60.71% 0.0000 0.00)",
+          "oklch(72.14% 0.0000 0.00)",
+          "oklch(83.57% 0.0000 0.00)",
+          "oklch(95.00% 0.0000 0.00)"
+        ]
+      },
+      "paper-sunk": {
+        "canonical": "rgb(45 61 91 / 6%)",
+        "displayName": "Paper Sunk",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0113 262.40 / 0.06)",
+          "oklch(26.43% 0.0309 262.40 / 0.06)",
+          "oklch(37.86% 0.0465 262.40 / 0.06)",
+          "oklch(49.29% 0.0553 262.40 / 0.06)",
+          "oklch(60.71% 0.0553 262.40 / 0.06)",
+          "oklch(72.14% 0.0465 262.40 / 0.06)",
+          "oklch(83.57% 0.0309 262.40 / 0.06)",
+          "oklch(95.00% 0.0113 262.40 / 0.06)"
+        ]
+      },
+      "window-head": {
+        "canonical": "rgb(242 245 252 / 30%)",
+        "displayName": "Window Head",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0020 267.36 / 0.3)",
+          "oklch(26.43% 0.0054 267.36 / 0.3)",
+          "oklch(37.86% 0.0082 267.36 / 0.3)",
+          "oklch(49.29% 0.0097 267.36 / 0.3)",
+          "oklch(60.71% 0.0097 267.36 / 0.3)",
+          "oklch(72.14% 0.0082 267.36 / 0.3)",
+          "oklch(83.57% 0.0054 267.36 / 0.3)",
+          "oklch(95.00% 0.0020 267.36 / 0.3)"
+        ]
+      },
+      "overlay-bg": {
+        "canonical": "#f0f3f8",
+        "displayName": "Overlay Bg",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0015 260.73)",
+          "oklch(26.43% 0.0041 260.73)",
+          "oklch(37.86% 0.0061 260.73)",
+          "oklch(49.29% 0.0073 260.73)",
+          "oklch(60.71% 0.0073 260.73)",
+          "oklch(72.14% 0.0061 260.73)",
+          "oklch(83.57% 0.0041 260.73)",
+          "oklch(95.00% 0.0015 260.73)"
+        ]
+      },
+      "control-bg": {
+        "canonical": "rgb(255 255 255 / 48%)",
+        "displayName": "Control Bg",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 0.00 / 0.48)",
+          "oklch(26.43% 0.0000 0.00 / 0.48)",
+          "oklch(37.86% 0.0000 0.00 / 0.48)",
+          "oklch(49.29% 0.0000 0.00 / 0.48)",
+          "oklch(60.71% 0.0000 0.00 / 0.48)",
+          "oklch(72.14% 0.0000 0.00 / 0.48)",
+          "oklch(83.57% 0.0000 0.00 / 0.48)",
+          "oklch(95.00% 0.0000 0.00 / 0.48)"
+        ]
+      },
+      "surface-border": {
+        "canonical": "rgb(255 255 255 / 57%)",
+        "displayName": "Surface Border",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 0.00 / 0.57)",
+          "oklch(26.43% 0.0000 0.00 / 0.57)",
+          "oklch(37.86% 0.0000 0.00 / 0.57)",
+          "oklch(49.29% 0.0000 0.00 / 0.57)",
+          "oklch(60.71% 0.0000 0.00 / 0.57)",
+          "oklch(72.14% 0.0000 0.00 / 0.57)",
+          "oklch(83.57% 0.0000 0.00 / 0.57)",
+          "oklch(95.00% 0.0000 0.00 / 0.57)"
+        ]
+      },
+      "panel-border": {
+        "canonical": "rgb(54 66 88 / 15%)",
+        "displayName": "Panel Border",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0082 262.31 / 0.15)",
+          "oklch(26.43% 0.0225 262.31 / 0.15)",
+          "oklch(37.86% 0.0339 262.31 / 0.15)",
+          "oklch(49.29% 0.0402 262.31 / 0.15)",
+          "oklch(60.71% 0.0402 262.31 / 0.15)",
+          "oklch(72.14% 0.0339 262.31 / 0.15)",
+          "oklch(83.57% 0.0225 262.31 / 0.15)",
+          "oklch(95.00% 0.0082 262.31 / 0.15)"
+        ]
+      },
+      "ink": {
+        "canonical": "#202b3b",
+        "displayName": "Ink",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0067 257.67)",
+          "oklch(26.43% 0.0182 257.67)",
+          "oklch(37.86% 0.0275 257.67)",
+          "oklch(49.29% 0.0326 257.67)",
+          "oklch(60.71% 0.0326 257.67)",
+          "oklch(72.14% 0.0275 257.67)",
+          "oklch(83.57% 0.0182 257.67)",
+          "oklch(95.00% 0.0067 257.67)"
+        ]
+      },
+      "ink-soft": {
+        "canonical": "#46536a",
+        "displayName": "Ink Soft",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0083 261.72)",
+          "oklch(26.43% 0.0227 261.72)",
+          "oklch(37.86% 0.0343 261.72)",
+          "oklch(49.29% 0.0407 261.72)",
+          "oklch(60.71% 0.0407 261.72)",
+          "oklch(72.14% 0.0343 261.72)",
+          "oklch(83.57% 0.0227 261.72)",
+          "oklch(95.00% 0.0083 261.72)"
+        ]
+      },
+      "ink-faint": {
+        "canonical": "#4e5c72",
+        "displayName": "Ink Faint",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0080 259.35)",
+          "oklch(26.43% 0.0218 259.35)",
+          "oklch(37.86% 0.0329 259.35)",
+          "oklch(49.29% 0.0390 259.35)",
+          "oklch(60.71% 0.0390 259.35)",
+          "oklch(72.14% 0.0329 259.35)",
+          "oklch(83.57% 0.0218 259.35)",
+          "oklch(95.00% 0.0080 259.35)"
+        ]
+      },
+      "rule": {
+        "canonical": "rgb(48 63 88 / 18%)",
+        "displayName": "Rule",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0095 260.39 / 0.18)",
+          "oklch(26.43% 0.0261 260.39 / 0.18)",
+          "oklch(37.86% 0.0394 260.39 / 0.18)",
+          "oklch(49.29% 0.0467 260.39 / 0.18)",
+          "oklch(60.71% 0.0467 260.39 / 0.18)",
+          "oklch(72.14% 0.0394 260.39 / 0.18)",
+          "oklch(83.57% 0.0261 260.39 / 0.18)",
+          "oklch(95.00% 0.0095 260.39 / 0.18)"
+        ]
+      },
+      "rule-soft": {
+        "canonical": "rgb(48 63 88 / 11%)",
+        "displayName": "Rule Soft",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0095 260.39 / 0.11)",
+          "oklch(26.43% 0.0261 260.39 / 0.11)",
+          "oklch(37.86% 0.0394 260.39 / 0.11)",
+          "oklch(49.29% 0.0467 260.39 / 0.11)",
+          "oklch(60.71% 0.0467 260.39 / 0.11)",
+          "oklch(72.14% 0.0394 260.39 / 0.11)",
+          "oklch(83.57% 0.0261 260.39 / 0.11)",
+          "oklch(95.00% 0.0095 260.39 / 0.11)"
+        ]
+      },
+      "rule-strong": {
+        "canonical": "#7f8ea4",
+        "displayName": "Rule Strong",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0075 257.87)",
+          "oklch(26.43% 0.0204 257.87)",
+          "oklch(37.86% 0.0308 257.87)",
+          "oklch(49.29% 0.0366 257.87)",
+          "oklch(60.71% 0.0366 257.87)",
+          "oklch(72.14% 0.0308 257.87)",
+          "oklch(83.57% 0.0204 257.87)",
+          "oklch(95.00% 0.0075 257.87)"
+        ]
+      },
+      "input": {
+        "canonical": "#8290a5",
+        "displayName": "Input",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0071 258.37)",
+          "oklch(26.43% 0.0194 258.37)",
+          "oklch(37.86% 0.0292 258.37)",
+          "oklch(49.29% 0.0347 258.37)",
+          "oklch(60.71% 0.0347 258.37)",
+          "oklch(72.14% 0.0292 258.37)",
+          "oklch(83.57% 0.0194 258.37)",
+          "oklch(95.00% 0.0071 258.37)"
+        ]
+      },
+      "mark": {
+        "canonical": "rgb(82 107 158 / 12%)",
+        "displayName": "Mark",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0172 263.76 / 0.12)",
+          "oklch(26.43% 0.0471 263.76 / 0.12)",
+          "oklch(37.86% 0.0711 263.76 / 0.12)",
+          "oklch(49.29% 0.0844 263.76 / 0.12)",
+          "oklch(60.71% 0.0844 263.76 / 0.12)",
+          "oklch(72.14% 0.0711 263.76 / 0.12)",
+          "oklch(83.57% 0.0471 263.76 / 0.12)",
+          "oklch(95.00% 0.0172 263.76 / 0.12)"
+        ]
+      },
+      "accent": {
+        "canonical": "rgb(89 122 194 / 13%)",
+        "displayName": "Accent",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0234 264.44 / 0.13)",
+          "oklch(26.43% 0.0641 264.44 / 0.13)",
+          "oklch(37.86% 0.0968 264.44 / 0.13)",
+          "oklch(49.29% 0.1149 264.44 / 0.13)",
+          "oklch(60.71% 0.1149 264.44 / 0.13)",
+          "oklch(72.14% 0.0968 264.44 / 0.13)",
+          "oklch(83.57% 0.0641 264.44 / 0.13)",
+          "oklch(95.00% 0.0234 264.44 / 0.13)"
+        ]
+      },
+      "accent-foreground": {
+        "canonical": "#2d4a83",
+        "displayName": "Accent Foreground",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0203 262.51)",
+          "oklch(26.43% 0.0556 262.51)",
+          "oklch(37.86% 0.0839 262.51)",
+          "oklch(49.29% 0.0995 262.51)",
+          "oklch(60.71% 0.0995 262.51)",
+          "oklch(72.14% 0.0839 262.51)",
+          "oklch(83.57% 0.0556 262.51)",
+          "oklch(95.00% 0.0203 262.51)"
+        ]
+      },
+      "success-wash": {
+        "canonical": "#eaf6f0",
+        "displayName": "Success Wash",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0030 164.73)",
+          "oklch(26.43% 0.0082 164.73)",
+          "oklch(37.86% 0.0123 164.73)",
+          "oklch(49.29% 0.0146 164.73)",
+          "oklch(60.71% 0.0146 164.73)",
+          "oklch(72.14% 0.0123 164.73)",
+          "oklch(83.57% 0.0082 164.73)",
+          "oklch(95.00% 0.0030 164.73)"
+        ]
+      },
+      "danger-wash": {
+        "canonical": "#fceef0",
+        "displayName": "Danger Wash",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0031 7.49)",
+          "oklch(26.43% 0.0084 7.49)",
+          "oklch(37.86% 0.0127 7.49)",
+          "oklch(49.29% 0.0150 7.49)",
+          "oklch(60.71% 0.0150 7.49)",
+          "oklch(72.14% 0.0127 7.49)",
+          "oklch(83.57% 0.0084 7.49)",
+          "oklch(95.00% 0.0031 7.49)"
+        ]
+      },
+      "danger-foreground": {
+        "canonical": "#ffffff",
+        "displayName": "Danger Foreground",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 0.00)",
+          "oklch(26.43% 0.0000 0.00)",
+          "oklch(37.86% 0.0000 0.00)",
+          "oklch(49.29% 0.0000 0.00)",
+          "oklch(60.71% 0.0000 0.00)",
+          "oklch(72.14% 0.0000 0.00)",
+          "oklch(83.57% 0.0000 0.00)",
+          "oklch(95.00% 0.0000 0.00)"
+        ]
+      },
+      "warning-wash": {
+        "canonical": "#faf3e5",
+        "displayName": "Warning Wash",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0040 84.59)",
+          "oklch(26.43% 0.0109 84.59)",
+          "oklch(37.86% 0.0165 84.59)",
+          "oklch(49.29% 0.0196 84.59)",
+          "oklch(60.71% 0.0196 84.59)",
+          "oklch(72.14% 0.0165 84.59)",
+          "oklch(83.57% 0.0109 84.59)",
+          "oklch(95.00% 0.0040 84.59)"
+        ]
+      },
+      "hairline-edge": {
+        "canonical": "#7c899f",
+        "displayName": "Hairline Edge",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0073 260.97)",
+          "oklch(26.43% 0.0200 260.97)",
+          "oklch(37.86% 0.0302 260.97)",
+          "oklch(49.29% 0.0358 260.97)",
+          "oklch(60.71% 0.0358 260.97)",
+          "oklch(72.14% 0.0302 260.97)",
+          "oklch(83.57% 0.0200 260.97)",
+          "oklch(95.00% 0.0073 260.97)"
+        ]
+      },
+      "hairline-mid": {
+        "canonical": "#b9c3d2",
+        "displayName": "Hairline Mid",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0048 258.36)",
+          "oklch(26.43% 0.0130 258.36)",
+          "oklch(37.86% 0.0197 258.36)",
+          "oklch(49.29% 0.0233 258.36)",
+          "oklch(60.71% 0.0233 258.36)",
+          "oklch(72.14% 0.0197 258.36)",
+          "oklch(83.57% 0.0130 258.36)",
+          "oklch(95.00% 0.0048 258.36)"
+        ]
+      },
+      "hairline-lo": {
+        "canonical": "#e4e9f0",
+        "displayName": "Hairline Lo",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0022 256.70)",
+          "oklch(26.43% 0.0060 256.70)",
+          "oklch(37.86% 0.0090 256.70)",
+          "oklch(49.29% 0.0107 256.70)",
+          "oklch(60.71% 0.0107 256.70)",
+          "oklch(72.14% 0.0090 256.70)",
+          "oklch(83.57% 0.0060 256.70)",
+          "oklch(95.00% 0.0022 256.70)"
+        ]
+      },
+      "window-close": {
+        "canonical": "#ff6059",
+        "displayName": "Window Close",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0360 25.99)",
+          "oklch(26.43% 0.0985 25.99)",
+          "oklch(37.86% 0.1486 25.99)",
+          "oklch(49.29% 0.1764 25.99)",
+          "oklch(60.71% 0.1764 25.99)",
+          "oklch(72.14% 0.1486 25.99)",
+          "oklch(83.57% 0.0985 25.99)",
+          "oklch(95.00% 0.0360 25.99)"
+        ]
+      },
+      "window-minimize": {
+        "canonical": "#ffbd2e",
+        "displayName": "Window Minimize",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0324 81.06)",
+          "oklch(26.43% 0.0885 81.06)",
+          "oklch(37.86% 0.1336 81.06)",
+          "oklch(49.29% 0.1586 81.06)",
+          "oklch(60.71% 0.1586 81.06)",
+          "oklch(72.14% 0.1336 81.06)",
+          "oklch(83.57% 0.0885 81.06)",
+          "oklch(95.00% 0.0324 81.06)"
+        ]
+      },
+      "window-expand": {
+        "canonical": "#28c840",
+        "displayName": "Window Expand",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0360 144.71)",
+          "oklch(26.43% 0.0985 144.71)",
+          "oklch(37.86% 0.1486 144.71)",
+          "oklch(49.29% 0.1764 144.71)",
+          "oklch(60.71% 0.1764 144.71)",
+          "oklch(72.14% 0.1486 144.71)",
+          "oklch(83.57% 0.0985 144.71)",
+          "oklch(95.00% 0.0360 144.71)"
+        ]
+      },
+      "ticket-paper": {
+        "canonical": "#ffffff",
+        "displayName": "Ticket Paper",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0000 0.00)",
+          "oklch(26.43% 0.0000 0.00)",
+          "oklch(37.86% 0.0000 0.00)",
+          "oklch(49.29% 0.0000 0.00)",
+          "oklch(60.71% 0.0000 0.00)",
+          "oklch(72.14% 0.0000 0.00)",
+          "oklch(83.57% 0.0000 0.00)",
+          "oklch(95.00% 0.0000 0.00)"
+        ]
+      },
+      "ticket-ink": {
+        "canonical": "#1d1d1f",
+        "displayName": "Ticket Ink",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0008 286.10)",
+          "oklch(26.43% 0.0021 286.10)",
+          "oklch(37.86% 0.0031 286.10)",
+          "oklch(49.29% 0.0037 286.10)",
+          "oklch(60.71% 0.0037 286.10)",
+          "oklch(72.14% 0.0031 286.10)",
+          "oklch(83.57% 0.0021 286.10)",
+          "oklch(95.00% 0.0008 286.10)"
+        ]
+      },
+      "dark-primary-hover": {
+        "canonical": "#c0cff5",
+        "displayName": "Dark Primary Hover",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0111 268.24)",
+          "oklch(26.43% 0.0304 268.24)",
+          "oklch(37.86% 0.0458 268.24)",
+          "oklch(49.29% 0.0544 268.24)",
+          "oklch(60.71% 0.0544 268.24)",
+          "oklch(72.14% 0.0458 268.24)",
+          "oklch(83.57% 0.0304 268.24)",
+          "oklch(95.00% 0.0111 268.24)"
+        ]
+      },
+      "dark-primary-foreground": {
+        "canonical": "#1b2b4c",
+        "displayName": "Dark Primary Foreground",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0128 263.42)",
+          "oklch(26.43% 0.0351 263.42)",
+          "oklch(37.86% 0.0529 263.42)",
+          "oklch(49.29% 0.0629 263.42)",
+          "oklch(60.71% 0.0629 263.42)",
+          "oklch(72.14% 0.0529 263.42)",
+          "oklch(83.57% 0.0351 263.42)",
+          "oklch(95.00% 0.0128 263.42)"
+        ]
+      },
+      "dark-paper-sunk": {
+        "canonical": "rgb(227 234 255 / 6%)",
+        "displayName": "Dark Paper Sunk",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0059 271.09 / 0.06)",
+          "oklch(26.43% 0.0161 271.09 / 0.06)",
+          "oklch(37.86% 0.0243 271.09 / 0.06)",
+          "oklch(49.29% 0.0288 271.09 / 0.06)",
+          "oklch(60.71% 0.0288 271.09 / 0.06)",
+          "oklch(72.14% 0.0243 271.09 / 0.06)",
+          "oklch(83.57% 0.0161 271.09 / 0.06)",
+          "oklch(95.00% 0.0059 271.09 / 0.06)"
+        ]
+      },
+      "dark-window-head": {
+        "canonical": "rgb(31 32 49 / 42%)",
+        "displayName": "Dark Window Head",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0064 281.21 / 0.42)",
+          "oklch(26.43% 0.0176 281.21 / 0.42)",
+          "oklch(37.86% 0.0265 281.21 / 0.42)",
+          "oklch(49.29% 0.0315 281.21 / 0.42)",
+          "oklch(60.71% 0.0315 281.21 / 0.42)",
+          "oklch(72.14% 0.0265 281.21 / 0.42)",
+          "oklch(83.57% 0.0176 281.21 / 0.42)",
+          "oklch(95.00% 0.0064 281.21 / 0.42)"
+        ]
+      },
+      "dark-surface-border": {
+        "canonical": "rgb(222 231 255 / 11%)",
+        "displayName": "Dark Surface Border",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0068 269.32 / 0.11)",
+          "oklch(26.43% 0.0186 269.32 / 0.11)",
+          "oklch(37.86% 0.0281 269.32 / 0.11)",
+          "oklch(49.29% 0.0333 269.32 / 0.11)",
+          "oklch(60.71% 0.0333 269.32 / 0.11)",
+          "oklch(72.14% 0.0281 269.32 / 0.11)",
+          "oklch(83.57% 0.0186 269.32 / 0.11)",
+          "oklch(95.00% 0.0068 269.32 / 0.11)"
+        ]
+      },
+      "dark-panel-border": {
+        "canonical": "rgb(222 231 255 / 17%)",
+        "displayName": "Dark Panel Border",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0068 269.32 / 0.17)",
+          "oklch(26.43% 0.0186 269.32 / 0.17)",
+          "oklch(37.86% 0.0281 269.32 / 0.17)",
+          "oklch(49.29% 0.0333 269.32 / 0.17)",
+          "oklch(60.71% 0.0333 269.32 / 0.17)",
+          "oklch(72.14% 0.0281 269.32 / 0.17)",
+          "oklch(83.57% 0.0186 269.32 / 0.17)",
+          "oklch(95.00% 0.0068 269.32 / 0.17)"
+        ]
+      },
+      "dark-ink-soft": {
+        "canonical": "#c5cddd",
+        "displayName": "Dark Ink Soft",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0048 264.44)",
+          "oklch(26.43% 0.0131 264.44)",
+          "oklch(37.86% 0.0197 264.44)",
+          "oklch(49.29% 0.0234 264.44)",
+          "oklch(60.71% 0.0234 264.44)",
+          "oklch(72.14% 0.0197 264.44)",
+          "oklch(83.57% 0.0131 264.44)",
+          "oklch(95.00% 0.0048 264.44)"
+        ]
+      },
+      "dark-rule": {
+        "canonical": "rgb(218 229 255 / 16%)",
+        "displayName": "Dark Rule",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0075 267.35 / 0.16)",
+          "oklch(26.43% 0.0205 267.35 / 0.16)",
+          "oklch(37.86% 0.0309 267.35 / 0.16)",
+          "oklch(49.29% 0.0366 267.35 / 0.16)",
+          "oklch(60.71% 0.0366 267.35 / 0.16)",
+          "oklch(72.14% 0.0309 267.35 / 0.16)",
+          "oklch(83.57% 0.0205 267.35 / 0.16)",
+          "oklch(95.00% 0.0075 267.35 / 0.16)"
+        ]
+      },
+      "dark-rule-soft": {
+        "canonical": "rgb(218 229 255 / 10%)",
+        "displayName": "Dark Rule Soft",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0075 267.35 / 0.1)",
+          "oklch(26.43% 0.0205 267.35 / 0.1)",
+          "oklch(37.86% 0.0309 267.35 / 0.1)",
+          "oklch(49.29% 0.0366 267.35 / 0.1)",
+          "oklch(60.71% 0.0366 267.35 / 0.1)",
+          "oklch(72.14% 0.0309 267.35 / 0.1)",
+          "oklch(83.57% 0.0205 267.35 / 0.1)",
+          "oklch(95.00% 0.0075 267.35 / 0.1)"
+        ]
+      },
+      "dark-rule-strong": {
+        "canonical": "#7d8aa4",
+        "displayName": "Dark Rule Strong",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0084 264.21)",
+          "oklch(26.43% 0.0230 264.21)",
+          "oklch(37.86% 0.0347 264.21)",
+          "oklch(49.29% 0.0412 264.21)",
+          "oklch(60.71% 0.0412 264.21)",
+          "oklch(72.14% 0.0347 264.21)",
+          "oklch(83.57% 0.0230 264.21)",
+          "oklch(95.00% 0.0084 264.21)"
+        ]
+      },
+      "dark-input": {
+        "canonical": "#7d8aa4",
+        "displayName": "Dark Input",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0084 264.21)",
+          "oklch(26.43% 0.0230 264.21)",
+          "oklch(37.86% 0.0347 264.21)",
+          "oklch(49.29% 0.0412 264.21)",
+          "oklch(60.71% 0.0412 264.21)",
+          "oklch(72.14% 0.0347 264.21)",
+          "oklch(83.57% 0.0230 264.21)",
+          "oklch(95.00% 0.0084 264.21)"
+        ]
+      },
+      "dark-mark": {
+        "canonical": "rgb(223 231 255 / 11%)",
+        "displayName": "Dark Mark",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0067 271.04 / 0.11)",
+          "oklch(26.43% 0.0184 271.04 / 0.11)",
+          "oklch(37.86% 0.0278 271.04 / 0.11)",
+          "oklch(49.29% 0.0330 271.04 / 0.11)",
+          "oklch(60.71% 0.0330 271.04 / 0.11)",
+          "oklch(72.14% 0.0278 271.04 / 0.11)",
+          "oklch(83.57% 0.0184 271.04 / 0.11)",
+          "oklch(95.00% 0.0067 271.04 / 0.11)"
+        ]
+      },
+      "dark-accent": {
+        "canonical": "rgb(157 182 243 / 16%)",
+        "displayName": "Dark Accent",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0184 267.06 / 0.16)",
+          "oklch(26.43% 0.0503 267.06 / 0.16)",
+          "oklch(37.86% 0.0758 267.06 / 0.16)",
+          "oklch(49.29% 0.0900 267.06 / 0.16)",
+          "oklch(60.71% 0.0900 267.06 / 0.16)",
+          "oklch(72.14% 0.0758 267.06 / 0.16)",
+          "oklch(83.57% 0.0503 267.06 / 0.16)",
+          "oklch(95.00% 0.0184 267.06 / 0.16)"
+        ]
+      },
+      "dark-accent-foreground": {
+        "canonical": "#c4d4fb",
+        "displayName": "Dark Accent Foreground",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0114 267.63)",
+          "oklch(26.43% 0.0311 267.63)",
+          "oklch(37.86% 0.0470 267.63)",
+          "oklch(49.29% 0.0558 267.63)",
+          "oklch(60.71% 0.0558 267.63)",
+          "oklch(72.14% 0.0470 267.63)",
+          "oklch(83.57% 0.0311 267.63)",
+          "oklch(95.00% 0.0114 267.63)"
+        ]
+      },
+      "dark-success-wash": {
+        "canonical": "#233b31",
+        "displayName": "Dark Success Wash",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0070 166.15)",
+          "oklch(26.43% 0.0192 166.15)",
+          "oklch(37.86% 0.0290 166.15)",
+          "oklch(49.29% 0.0344 166.15)",
+          "oklch(60.71% 0.0344 166.15)",
+          "oklch(72.14% 0.0290 166.15)",
+          "oklch(83.57% 0.0192 166.15)",
+          "oklch(95.00% 0.0070 166.15)"
+        ]
+      },
+      "dark-danger-wash": {
+        "canonical": "#3e2a31",
+        "displayName": "Dark Danger Wash",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0063 356.36)",
+          "oklch(26.43% 0.0174 356.36)",
+          "oklch(37.86% 0.0262 356.36)",
+          "oklch(49.29% 0.0311 356.36)",
+          "oklch(60.71% 0.0311 356.36)",
+          "oklch(72.14% 0.0262 356.36)",
+          "oklch(83.57% 0.0174 356.36)",
+          "oklch(95.00% 0.0063 356.36)"
+        ]
+      },
+      "dark-danger-foreground": {
+        "canonical": "#311c23",
+        "displayName": "Dark Danger Foreground",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0070 358.30)",
+          "oklch(26.43% 0.0191 358.30)",
+          "oklch(37.86% 0.0288 358.30)",
+          "oklch(49.29% 0.0342 358.30)",
+          "oklch(60.71% 0.0342 358.30)",
+          "oklch(72.14% 0.0288 358.30)",
+          "oklch(83.57% 0.0191 358.30)",
+          "oklch(95.00% 0.0070 358.30)"
+        ]
+      },
+      "dark-warning-wash": {
+        "canonical": "#3c3428",
+        "displayName": "Dark Warning Wash",
+        "role": "tertiary",
+        "tonalRamp": [
+          "oklch(15.00% 0.0046 77.82)",
+          "oklch(26.43% 0.0127 77.82)",
+          "oklch(37.86% 0.0191 77.82)",
+          "oklch(49.29% 0.0227 77.82)",
+          "oklch(60.71% 0.0227 77.82)",
+          "oklch(72.14% 0.0191 77.82)",
+          "oklch(83.57% 0.0127 77.82)",
+          "oklch(95.00% 0.0046 77.82)"
+        ]
+      },
+      "dark-hairline-edge": {
+        "canonical": "#8996ad",
+        "displayName": "Dark Hairline Edge",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0075 261.90)",
+          "oklch(26.43% 0.0204 261.90)",
+          "oklch(37.86% 0.0308 261.90)",
+          "oklch(49.29% 0.0365 261.90)",
+          "oklch(60.71% 0.0365 261.90)",
+          "oklch(72.14% 0.0308 261.90)",
+          "oklch(83.57% 0.0204 261.90)",
+          "oklch(95.00% 0.0075 261.90)"
+        ]
+      },
+      "dark-hairline-mid": {
+        "canonical": "#4c5870",
+        "displayName": "Dark Hairline Mid",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0084 264.03)",
+          "oklch(26.43% 0.0230 264.03)",
+          "oklch(37.86% 0.0348 264.03)",
+          "oklch(49.29% 0.0413 264.03)",
+          "oklch(60.71% 0.0413 264.03)",
+          "oklch(72.14% 0.0348 264.03)",
+          "oklch(83.57% 0.0230 264.03)",
+          "oklch(95.00% 0.0084 264.03)"
+        ]
+      },
+      "dark-hairline-lo": {
+        "canonical": "#363f50",
+        "displayName": "Dark Hairline Lo",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15.00% 0.0064 263.01)",
+          "oklch(26.43% 0.0174 263.01)",
+          "oklch(37.86% 0.0263 263.01)",
+          "oklch(49.29% 0.0312 263.01)",
+          "oklch(60.71% 0.0312 263.01)",
+          "oklch(72.14% 0.0263 263.01)",
+          "oklch(83.57% 0.0174 263.01)",
+          "oklch(95.00% 0.0064 263.01)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Pixel Heading",
+        "purpose": "页面、主窗口品牌、Sheet与票据标题采用24px Ark Pixel、400字重、零字距；关闭合成粗体。"
+      },
+      "group-title": {
+        "displayName": "Task Group Heading",
+        "purpose": "接入工作面与诊断标题使用系统无衬线16px、600字重。"
+      },
+      "headline": {
+        "displayName": "Panel Heading",
+        "purpose": "流量等任务面板标题使用系统无衬线约15px、600字重。"
+      },
+      "body": {
+        "displayName": "UI Text",
+        "purpose": "系统无衬线基础14px，正文、表单和常用12–13px说明保持阅读性。"
+      },
+      "label": {
+        "displayName": "Compact Labels",
+        "purpose": "字段、资源与状态标签；票据辅助信息存在11px。"
+      },
+      "mono": {
+        "displayName": "Pixel Machine Data",
+        "purpose": "Ark Pixel优先的等宽栈用于地址、端口、版本、时间、字节与日志；即时主读数24px，单位与精确字节说明约12px。"
+      },
+      "pixel-control": {
+        "displayName": "Pixel Navigation",
+        "purpose": "四项工作区导航、流量和设置的页内切换、时间范围采用12px Ark Pixel、400字重；正文和表单不使用此角色。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "surface-light",
+        "purpose": "亮色任务组和内层表面。",
+        "value": "0 3px 8px -4px rgb(12 22 43 / 20%)"
+      },
+      {
+        "name": "surface-dark",
+        "purpose": "深色任务组和内层表面。",
+        "value": "0 4px 10px -5px rgb(0 0 0 / 55%)"
+      },
+      {
+        "name": "window-light",
+        "purpose": "亮色玻璃主窗口。",
+        "value": "0 24px 70px -22px rgb(12 16 40 / 52%)"
+      },
+      {
+        "name": "window-dark",
+        "purpose": "深色玻璃主窗口。",
+        "value": "0 24px 70px -18px rgb(5 8 20 / 72%)"
+      },
+      {
+        "name": "float-light",
+        "purpose": "亮色登录与浮层令牌；模态组件另保留库样式。",
+        "value": "0 20px 64px -24px rgb(24 32 50 / 26%)"
+      },
+      {
+        "name": "float-dark",
+        "purpose": "深色登录与浮层令牌。",
+        "value": "0 20px 64px -24px rgb(0 0 0 / 65%)"
+      },
+      {
+        "name": "window-lights",
+        "value": "inset 0 0 0 1px rgb(0 0 0 / 12%), 0 1px 3px rgb(0 0 0 / 12%)",
+        "purpose": "三色装饰点的细边和轻阴影。"
+      },
+      {
+        "name": "receipt-printer",
+        "value": "0 4px 9px -3px rgb(0 0 0 / 45%)",
+        "purpose": "票据打印槽上缘的遮挡深度。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "nav-state",
+        "value": "150ms ease",
+        "purpose": "导航颜色、图表柱面与时间按钮的状态切换。"
+      },
+      {
+        "name": "control-state",
+        "value": "160ms ease",
+        "purpose": "按钮和时间范围颜色切换。"
+      },
+      {
+        "name": "nav-icon",
+        "value": "180ms cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "导航图标悬停上移2px；当前项保持原位。"
+      },
+      {
+        "name": "node-sheet",
+        "value": "180ms",
+        "purpose": "节点Sheet常规开关；减少动画时显式覆写。"
+      },
+      {
+        "name": "workspace-arrive",
+        "value": "220ms cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "工作区从5px下方和0.74透明度进入，一次完成。"
+      },
+      {
+        "name": "management-reveal",
+        "value": "220ms cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "订阅管理展开的裁切、4px位移和透明度反馈。"
+      },
+      {
+        "name": "copy-receipt",
+        "value": "260ms cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "复制对勾从0.65缩放到1，一次完成。"
+      },
+      {
+        "name": "chart-mode-height",
+        "value": "260ms cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "用户切换折线与立体模式时，先测量图表容器当前高度，再在新视图挂载后测量目标高度，通过 Web Animations API 完成一次 260ms、`cubic-bezier(.16, 1, .3, 1)` 的高度过渡，让下方读数随容器移动。仅在这次操作期间设置 `overflow: clip`；结束后移除动画填充、恢复自然高度并移除裁切，反向切换或卸载会取消旧动画并清理裁切。实时采样不触发容器高度动画，高度变化不足 1px 时也跳过。"
+      },
+      {
+        "name": "ticket-feed",
+        "value": "700ms cubic-bezier(.2, .75, .25, 1)",
+        "purpose": "每次打开凭据，在二维码首次加载后从裁切槽送纸一次；相同状态轮询和另一协议变动不重新生成，当前凭据更新仍刷新二维码与链接但不重播。关闭清除凭据，再打开可重新出票；失败说明保留复制路径。"
+      },
+      {
+        "name": "column-arrive",
+        "value": "460ms cubic-bezier(.2, .8, .25, 1)",
+        "purpose": "立体柱体进入时由0.15纵向比例生长，透明度从0.25到1。"
+      },
+      {
+        "name": "column-stagger",
+        "value": "min(index * 7ms, 210ms)",
+        "purpose": "时间组错峰有限；不循环播放。"
+      },
+      {
+        "name": "diagnostic-result-step",
+        "value": "120ms per item",
+        "purpose": "服务端完整结果返回后依次揭示五项HY2检查；等待请求时显示等待状态，不伪装后端实时进度。主动点击诊断以nearest定位结果区，正常smooth、减少动态效果时instant；轮询与返回页面不触发该滚动。"
+      },
+      {
+        "name": "diagnostic-result-finish",
+        "value": "180ms after final item",
+        "purpose": "最后一项揭示后进入终态：全通过自动收起，有非通过项时展开报告及对应详情，通过项默认收起；用户可手动展开。"
+      },
+      {
+        "name": "diagnostic-check-reveal",
+        "value": "160ms ease-out",
+        "purpose": "揭示当前结果时，图标和状态文字从3px下方及0.3透明度进入；减少动态效果时禁用。"
+      },
+      {
+        "name": "hairline-interaction",
+        "value": "play: false; intensity: 0.4",
+        "purpose": "源码保留的Hairline组件只响应指针，局部使用不透明衬底，减少动画时禁用指针响应；当前页面未挂载，相关令牌和MIT许可保留。"
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms; static terminal states",
+        "purpose": "全局动画和过渡缩至0.01ms、滚动auto；票据/柱体显式animation:none，诊断直接呈现终态，图表模式切换跳过容器高度动画，Sheet另有覆写。未挂载的Hairline组件仍保留静态和无指针响应的降级行为。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "host-summary-stack",
+        "value": "1050px"
+      },
+      {
+        "name": "navigation-second-row",
+        "value": "760px"
+      },
+      {
+        "name": "window-fullscreen-host-two-columns",
+        "value": "420px"
+      },
+      {
+        "name": "connection-compact",
+        "value": "900px"
+      },
+      {
+        "name": "connection-stack",
+        "value": "700px"
+      },
+      {
+        "name": "connection-phone",
+        "value": "460px"
+      },
+      {
+        "name": "traffic-details-stack",
+        "value": "1080px"
+      },
+      {
+        "name": "traffic-readings-two-columns",
+        "value": "850px"
+      },
+      {
+        "name": "traffic-phone",
+        "value": "620px"
+      },
+      {
+        "name": "maintenance-stack",
+        "value": "800px"
+      },
+      {
+        "name": "settings-stack",
+        "value": "700px"
+      },
+      {
+        "name": "settings-phone",
+        "value": "560px"
+      },
+      {
+        "name": "login-phone",
+        "value": "540px"
+      },
+      {
+        "name": "isometric-readout-stack",
+        "value": "390px"
+      },
+      {
+        "name": "receipt-compact",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "深色玻璃上下文中的浅蓝主按钮；订阅主操作40px。",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-window\"><button class=\"ds-primary\"><svg class=\"ds-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"></rect><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"></path></svg>创建并复制订阅</button></div></div>",
+      "css": "@font-face{font-family:\"Ark Pixel\";src:url(\"/fonts/ark-pixel-12px-zh-hans.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}.ds-preview{padding:24px;border-radius:14px;color:var(--ink,#eef2fb);font-family:var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);font-variant-numeric:tabular-nums;background:radial-gradient(ellipse at 8% 22%,#1679a3 0%,transparent 44%),radial-gradient(ellipse at 91% 11%,#bc6d39 0%,transparent 42%),radial-gradient(ellipse at 85% 85%,#9d3e68 0%,transparent 40%),radial-gradient(ellipse at 17% 90%,#3b7e65 0%,transparent 44%),linear-gradient(125deg,#4a31a3 3%,#283f7d 43%,#54355f 75%,#c38e43 100%)}.ds-window{padding:20px;border:1px solid var(--panel-border,rgb(222 231 255 / 17%));border-radius:22px;background:var(--window-bg,rgb(18 23 34 / 62%));box-shadow:var(--window-shadow,0 24px 70px -18px rgb(5 8 20 / 72%));backdrop-filter:blur(30px) saturate(1.05);-webkit-backdrop-filter:blur(30px) saturate(1.05)}@media(max-width:400px){.ds-preview{padding:12px}.ds-window{padding:14px}}@media(prefers-reduced-motion:reduce){.ds-preview *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.ds-primary{min-height:40px;padding:8px 14px;border:1px solid var(--primary,#a5bcef);border-radius:8px;background:var(--primary,#a5bcef);color:var(--primary-foreground,#1b2b4c);font:500 13px -apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;cursor:pointer;transition:background-color 160ms ease,border-color 160ms ease}.ds-primary:hover:not(:disabled){background:var(--primary-hover,#c0cff5);border-color:var(--primary-hover,#c0cff5)}.ds-primary:focus-visible{outline:2px solid var(--primary,#a5bcef);outline-offset:3px}.ds-primary:disabled{background:var(--paper-sunk,rgb(227 234 255 / 6%));border-color:var(--rule,rgb(218 229 255 / 16%));color:var(--ink-faint,#b4bfd2);cursor:not-allowed}.ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:7px}.ds-primary>.ds-icon{flex-shrink:0}"
+    },
+    {
+      "name": "Secondary Action",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "透明控制底与细亮边，保留36px常规按钮高度。",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-window\"><button class=\"ds-secondary\">编辑节点</button></div></div>",
+      "css": "@font-face{font-family:\"Ark Pixel\";src:url(\"/fonts/ark-pixel-12px-zh-hans.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}.ds-preview{padding:24px;border-radius:14px;color:var(--ink,#eef2fb);font-family:var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);font-variant-numeric:tabular-nums;background:radial-gradient(ellipse at 8% 22%,#1679a3 0%,transparent 44%),radial-gradient(ellipse at 91% 11%,#bc6d39 0%,transparent 42%),radial-gradient(ellipse at 85% 85%,#9d3e68 0%,transparent 40%),radial-gradient(ellipse at 17% 90%,#3b7e65 0%,transparent 44%),linear-gradient(125deg,#4a31a3 3%,#283f7d 43%,#54355f 75%,#c38e43 100%)}.ds-window{padding:20px;border:1px solid var(--panel-border,rgb(222 231 255 / 17%));border-radius:22px;background:var(--window-bg,rgb(18 23 34 / 62%));box-shadow:var(--window-shadow,0 24px 70px -18px rgb(5 8 20 / 72%));backdrop-filter:blur(30px) saturate(1.05);-webkit-backdrop-filter:blur(30px) saturate(1.05)}@media(max-width:400px){.ds-preview{padding:12px}.ds-window{padding:14px}}@media(prefers-reduced-motion:reduce){.ds-preview *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.ds-secondary{min-height:36px;padding:7px 11px;border:1px solid var(--surface-border,rgb(222 231 255 / 11%));border-radius:8px;background:var(--control-bg,rgb(213 224 255 / 7%));color:var(--ink-soft,#c5cddd);font:500 13px -apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;cursor:pointer;transition:color 160ms ease,background-color 160ms ease,border-color 160ms ease}.ds-secondary:hover:not(:disabled){background:var(--paper-sunk,rgb(227 234 255 / 6%));color:var(--ink,#eef2fb);border-color:var(--input,#7d8aa4)}.ds-secondary:focus-visible{outline:2px solid var(--primary,#a5bcef);outline-offset:3px}.ds-secondary:disabled{color:var(--ink-faint,#b4bfd2);border-color:var(--rule,rgb(218 229 255 / 16%));cursor:not-allowed}"
+    },
+    {
+      "name": "Top Workspace Navigation",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "12px像素中文导航依次为流量、接入、维护、设置，选中项采用mark、细边和主文字；默认路由仍为接入（overview），右上角仅保留主题与退出。设置标题下通过Reka Tabs显示「版本与更新 / 网络 / 供应商 / 安全与外观」，aria-label为「设置分类」，默认版本与更新；原滚动目录已移除，方向键自动激活相邻分类，保持#/settings。页内标签复用流量切换的材质、像素字体、尺寸与焦点样式，560px以下为等宽两行两列、每项最小高40px。版本及安全内容保持完整宽度与内部分栏，网络和供应商独立显示、最大52rem并左对齐。非当前面板隐藏但保持挂载，分类切换保留目标版本、API草稿和原生详情展开状态，父级维护任务继续更新。维护锁说明位于标签下方、所有面板上方，冲突操作仍保持禁用；流量套餐配置入口直接打开供应商分类。分类切换不新增动画。",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-window\"><nav class=\"ds-nav\" aria-label=\"工作区\"><a class=\"ds-tab\" href=\"#/traffic\"><svg class=\"ds-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 14 4-4\"></path><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"></path></svg>流量</a><a class=\"ds-tab\" href=\"#/overview\" aria-current=\"page\"><svg class=\"ds-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"></path></svg>接入</a><a class=\"ds-tab\" href=\"#/maintenance\"><svg class=\"ds-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z\"></path></svg>维护</a><a class=\"ds-tab\" href=\"#/settings\"><svg class=\"ds-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 17H5\"></path><path d=\"M19 7h-9\"></path><circle cx=\"17\" cy=\"17\" r=\"3\"></circle><circle cx=\"7\" cy=\"7\" r=\"3\"></circle></svg>设置</a></nav></div></div>",
+      "css": "@font-face{font-family:\"Ark Pixel\";src:url(\"/fonts/ark-pixel-12px-zh-hans.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}.ds-preview{padding:24px;border-radius:14px;color:var(--ink,#eef2fb);font-family:var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);font-variant-numeric:tabular-nums;background:radial-gradient(ellipse at 8% 22%,#1679a3 0%,transparent 44%),radial-gradient(ellipse at 91% 11%,#bc6d39 0%,transparent 42%),radial-gradient(ellipse at 85% 85%,#9d3e68 0%,transparent 40%),radial-gradient(ellipse at 17% 90%,#3b7e65 0%,transparent 44%),linear-gradient(125deg,#4a31a3 3%,#283f7d 43%,#54355f 75%,#c38e43 100%)}.ds-window{padding:20px;border:1px solid var(--panel-border,rgb(222 231 255 / 17%));border-radius:22px;background:var(--window-bg,rgb(18 23 34 / 62%));box-shadow:var(--window-shadow,0 24px 70px -18px rgb(5 8 20 / 72%));backdrop-filter:blur(30px) saturate(1.05);-webkit-backdrop-filter:blur(30px) saturate(1.05)}@media(max-width:400px){.ds-preview{padding:12px}.ds-window{padding:14px}}@media(prefers-reduced-motion:reduce){.ds-preview *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.ds-nav{display:flex;gap:5px;padding:3px;border:1px solid var(--rule-soft,rgb(218 229 255 / 10%));border-radius:10px;background:var(--paper-sunk,rgb(227 234 255 / 6%));width:fit-content;max-width:100%}.ds-tab{display:inline-flex;align-items:center;justify-content:center;min-height:33px;padding:6px 17px;border:1px solid transparent;border-radius:7px;color:var(--ink-soft,#c5cddd);font-family:var(--font-pixel,'Ark Pixel', \"Cascadia Code\", \"Microsoft YaHei UI\", monospace);font-size:12px;font-weight:400;font-synthesis:none;letter-spacing:0;text-decoration:none;transition:background-color 150ms ease,color 150ms ease}.ds-tab[aria-current]{background:var(--mark,rgb(223 231 255 / 11%));border-color:var(--panel-border,rgb(222 231 255 / 17%));color:var(--ink,#eef2fb)}.ds-tab:hover{background:var(--mark,rgb(223 231 255 / 11%));color:var(--ink,#eef2fb)}.ds-tab:focus-visible{outline:2px solid var(--primary,#a5bcef);outline-offset:3px}@media(max-width:400px){.ds-nav{width:100%}.ds-tab{flex:1;padding-inline:7px}}.ds-tab{gap:7px}.ds-tab>.ds-icon{flex-shrink:0;transition:transform 180ms cubic-bezier(.16,1,.3,1)}.ds-tab:hover>.ds-icon{transform:translateY(-2px)}.ds-tab[aria-current]>.ds-icon{transform:none}"
+    },
+    {
+      "name": "Task Group",
+      "kind": "card",
+      "refersTo": "panel-group",
+      "description": "20px半透明任务组和16px内层表面；仅外层主窗口做背景模糊。",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-window\"><section class=\"ds-group\"><header class=\"ds-group-head\"><h2>客户端订阅</h2><span class=\"ds-state\">未创建</span></header><div class=\"ds-surface\"><p>复制订阅地址后，添加为 sing-box 的远程配置。</p><dl><div><dt>配置格式</dt><dd>sing-box 原生 JSON</dd></div><div><dt>客户端核心</dt><dd>1.14.x</dd></div></dl></div></section></div></div>",
+      "css": "@font-face{font-family:\"Ark Pixel\";src:url(\"/fonts/ark-pixel-12px-zh-hans.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}.ds-preview{padding:24px;border-radius:14px;color:var(--ink,#eef2fb);font-family:var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);font-variant-numeric:tabular-nums;background:radial-gradient(ellipse at 8% 22%,#1679a3 0%,transparent 44%),radial-gradient(ellipse at 91% 11%,#bc6d39 0%,transparent 42%),radial-gradient(ellipse at 85% 85%,#9d3e68 0%,transparent 40%),radial-gradient(ellipse at 17% 90%,#3b7e65 0%,transparent 44%),linear-gradient(125deg,#4a31a3 3%,#283f7d 43%,#54355f 75%,#c38e43 100%)}.ds-window{padding:20px;border:1px solid var(--panel-border,rgb(222 231 255 / 17%));border-radius:22px;background:var(--window-bg,rgb(18 23 34 / 62%));box-shadow:var(--window-shadow,0 24px 70px -18px rgb(5 8 20 / 72%));backdrop-filter:blur(30px) saturate(1.05);-webkit-backdrop-filter:blur(30px) saturate(1.05)}@media(max-width:400px){.ds-preview{padding:12px}.ds-window{padding:14px}}@media(prefers-reduced-motion:reduce){.ds-preview *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.ds-group{padding:8px;border:1px solid var(--panel-border,rgb(222 231 255 / 17%));border-radius:20px;background:var(--panel-bg,rgb(35 42 56 / 25%));box-shadow:var(--surface-shadow,0 4px 10px -5px rgb(0 0 0 / 55%))}.ds-group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px 23px}.ds-group-head h2{margin:0;font-size:16px;font-weight:600;letter-spacing:-.01em}.ds-state{font-size:12px;color:var(--ink-faint,#b4bfd2)}.ds-surface{padding:24px;border:1px solid var(--surface-border,rgb(222 231 255 / 11%));border-radius:16px;background:var(--paper-raised,rgb(14 19 28 / 26%));box-shadow:var(--surface-shadow,0 4px 10px -5px rgb(0 0 0 / 55%))}.ds-surface p{margin:0;color:var(--ink-soft,#c5cddd);font-size:13px;line-height:1.8}.ds-surface dl{display:grid;gap:12px;margin:20px 0 0;padding-top:18px;border-top:1px solid var(--rule-soft,rgb(218 229 255 / 10%))}.ds-surface dl>div{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:12px}.ds-surface dt{color:var(--ink-faint,#b4bfd2)}.ds-surface dd{margin:0;color:var(--ink,#eef2fb)}"
+    },
+    {
+      "name": "Status Labels",
+      "kind": "chip",
+      "refersTo": "status-neutral",
+      "description": "服务状态与设备验证分别说明；未知、不可用和过渡不显示成功色。",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-window\"><div class=\"ds-statuses\"><span class=\"ds-chip ds-ok\">已启用</span><span class=\"ds-chip\">未测试</span><span class=\"ds-chip\">状态未知</span><span class=\"ds-chip ds-fail\">启动失败</span></div></div></div>",
+      "css": "@font-face{font-family:\"Ark Pixel\";src:url(\"/fonts/ark-pixel-12px-zh-hans.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}.ds-preview{padding:24px;border-radius:14px;color:var(--ink,#eef2fb);font-family:var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);font-variant-numeric:tabular-nums;background:radial-gradient(ellipse at 8% 22%,#1679a3 0%,transparent 44%),radial-gradient(ellipse at 91% 11%,#bc6d39 0%,transparent 42%),radial-gradient(ellipse at 85% 85%,#9d3e68 0%,transparent 40%),radial-gradient(ellipse at 17% 90%,#3b7e65 0%,transparent 44%),linear-gradient(125deg,#4a31a3 3%,#283f7d 43%,#54355f 75%,#c38e43 100%)}.ds-window{padding:20px;border:1px solid var(--panel-border,rgb(222 231 255 / 17%));border-radius:22px;background:var(--window-bg,rgb(18 23 34 / 62%));box-shadow:var(--window-shadow,0 24px 70px -18px rgb(5 8 20 / 72%));backdrop-filter:blur(30px) saturate(1.05);-webkit-backdrop-filter:blur(30px) saturate(1.05)}@media(max-width:400px){.ds-preview{padding:12px}.ds-window{padding:14px}}@media(prefers-reduced-motion:reduce){.ds-preview *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.ds-statuses{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{display:inline-flex;align-items:center;min-height:24px;padding:3px 7px;border:1px solid var(--surface-border,rgb(222 231 255 / 11%));border-radius:6px;background:var(--control-bg,rgb(213 224 255 / 7%));color:var(--ink-soft,#c5cddd);font-size:12px;font-weight:500;line-height:1.4}.ds-ok{color:var(--seal,#a0e3be);background:var(--seal-wash,#233b31)}.ds-fail{color:var(--stamp,#ffacb6);background:var(--stamp-wash,#3e2a31)}"
+    },
+    {
+      "name": "Password Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "43px登录密码字段；独立标签、透明控制底、可见焦点。",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-window\"><label class=\"ds-field\"><span>管理员密码</span><span class=\"ds-password-wrap\"><svg class=\"ds-icon\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"16\" r=\"1\"></circle><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"></rect><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"></path></svg><input type=\"password\" class=\"ds-input\" placeholder=\"输入管理员密码\" autocomplete=\"current-password\" /></span></label></div></div>",
+      "css": "@font-face{font-family:\"Ark Pixel\";src:url(\"/fonts/ark-pixel-12px-zh-hans.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}.ds-preview{padding:24px;border-radius:14px;color:var(--ink,#eef2fb);font-family:var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);font-variant-numeric:tabular-nums;background:radial-gradient(ellipse at 8% 22%,#1679a3 0%,transparent 44%),radial-gradient(ellipse at 91% 11%,#bc6d39 0%,transparent 42%),radial-gradient(ellipse at 85% 85%,#9d3e68 0%,transparent 40%),radial-gradient(ellipse at 17% 90%,#3b7e65 0%,transparent 44%),linear-gradient(125deg,#4a31a3 3%,#283f7d 43%,#54355f 75%,#c38e43 100%)}.ds-window{padding:20px;border:1px solid var(--panel-border,rgb(222 231 255 / 17%));border-radius:22px;background:var(--window-bg,rgb(18 23 34 / 62%));box-shadow:var(--window-shadow,0 24px 70px -18px rgb(5 8 20 / 72%));backdrop-filter:blur(30px) saturate(1.05);-webkit-backdrop-filter:blur(30px) saturate(1.05)}@media(max-width:400px){.ds-preview{padding:12px}.ds-window{padding:14px}}@media(prefers-reduced-motion:reduce){.ds-preview *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.ds-field{display:grid;gap:9px;color:var(--ink,#eef2fb);font-size:13px;font-weight:600}.ds-input{min-width:0;height:43px;padding:0 12px;border:1px solid var(--input,#7d8aa4);border-radius:8px;background:var(--control-bg,rgb(213 224 255 / 7%));color:var(--ink,#eef2fb);font:400 13px -apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;transition:border-color 160ms ease}.ds-input::placeholder{color:var(--ink-faint,#b4bfd2)}.ds-input:focus-visible{outline:2px solid var(--primary,#a5bcef);outline-offset:2px;border-color:var(--primary,#a5bcef)}.ds-input:disabled{background:var(--paper-sunk,rgb(227 234 255 / 6%));color:var(--ink-faint,#b4bfd2)}.ds-password-wrap{position:relative;display:block}.ds-password-wrap>.ds-icon{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--ink-faint,#b4bfd2);pointer-events:none}.ds-password-wrap>.ds-input{width:100%;padding-left:38px}"
+    },
+    {
+      "name": "Traffic Reading Layout",
+      "kind": "custom",
+      "refersTo": "work-surface",
+      "description": "流量观测标题下以Reka Tabs分为「流量趋势 / 明细与测速」，默认趋势包含折线或立体图及下方四项即时读数，明细页左列为协议流量明细和主机网络、右列为供应商套餐和VPS到测速站。分段控件沿用主导航材质与12px像素字，桌面选项最小高36px，620px以下等宽铺满、最小高40px；与内容间距1rem。标签组名为「流量视图」，方向键自动激活相邻项，保持#/traffic路由。非当前面板隐藏但保留实例，往返保留图表模式、时间范围、所选时间点；父级轮询和运行中的测速继续更新。立体图宽度观察忽略隐藏后的零宽值，保持原时间分组。页内切换不新增入场动画。折线或立体趋势区域下方的四项即时读数。立体图的底面、地板网格和柱体共用project(time, depth, height)斜投影；时间向右下，整段下降量min(118, width * 0.145)，深度向右上，Reality前排、Hysteria2后排共用垂直标尺。透明后壁、侧壁与墙面网格已按用户后续要求移除，底面保留主题令牌浅透明填色，SVG前缘下方时间文字保持水平；窄屏收紧景深与柱高范围，聚合、BigInt、zero/gap语义保留。时间滑块已移除，悬停、点按、图表键盘及前后按钮继续选择时间组，所选时间与精确读数保留。沿用460ms柱体入场与260ms容器过渡。此预览仅展示等待采样，没有伪造流量或柱体。",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-window\"><section class=\"ds-traffic\"><h2>协议流量趋势</h2><div class=\"ds-chart\" role=\"img\" aria-label=\"等待采样，暂无协议趋势\"><span>等待历史数据</span></div><div class=\"ds-readings\"><div><span><i class=\"ds-blue\"></i>Reality</span><strong>—</strong><small>尚无有效采样</small></div><div><span><i class=\"ds-orange\"></i>Hysteria2</span><strong>—</strong><small>尚无有效采样</small></div><div><span>代理总速率</span><strong>—</strong><small>包含未归属流量</small></div><div><span>活动代理流</span><strong>—</strong><small>非在线设备数</small></div></div></section></div></div>",
+      "css": "@font-face{font-family:\"Ark Pixel\";src:url(\"/fonts/ark-pixel-12px-zh-hans.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}.ds-preview{padding:24px;border-radius:14px;color:var(--ink,#eef2fb);font-family:var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);font-variant-numeric:tabular-nums;background:radial-gradient(ellipse at 8% 22%,#1679a3 0%,transparent 44%),radial-gradient(ellipse at 91% 11%,#bc6d39 0%,transparent 42%),radial-gradient(ellipse at 85% 85%,#9d3e68 0%,transparent 40%),radial-gradient(ellipse at 17% 90%,#3b7e65 0%,transparent 44%),linear-gradient(125deg,#4a31a3 3%,#283f7d 43%,#54355f 75%,#c38e43 100%)}.ds-window{padding:20px;border:1px solid var(--panel-border,rgb(222 231 255 / 17%));border-radius:22px;background:var(--window-bg,rgb(18 23 34 / 62%));box-shadow:var(--window-shadow,0 24px 70px -18px rgb(5 8 20 / 72%));backdrop-filter:blur(30px) saturate(1.05);-webkit-backdrop-filter:blur(30px) saturate(1.05)}@media(max-width:400px){.ds-preview{padding:12px}.ds-window{padding:14px}}@media(prefers-reduced-motion:reduce){.ds-preview *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.ds-traffic{padding:20px;border:1px solid var(--surface-border,rgb(222 231 255 / 11%));border-radius:16px;background:var(--paper-raised,rgb(14 19 28 / 26%))}.ds-traffic h2{margin:0 0 16px;font-size:15px;font-weight:600}.ds-chart{display:grid;place-items:center;min-height:150px;margin-bottom:18px;border-bottom:1px solid var(--rule,rgb(218 229 255 / 16%));color:var(--ink-faint,#b4bfd2);font-size:12px}.ds-readings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.ds-readings>div{display:flex;flex-direction:column;gap:7px;min-width:0;padding:14px 16px;border:1px solid var(--surface-border,rgb(222 231 255 / 11%));border-radius:12px;background:var(--control-bg,rgb(213 224 255 / 7%))}.ds-readings span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft,#c5cddd)}.ds-readings i{width:7px;height:7px;border-radius:50%;flex-shrink:0}.ds-blue{background:var(--chart-1,#92b2f0)}.ds-orange{background:var(--chart-2,#e6b478)}.ds-readings strong{font-family:var(--font-pixel,'Ark Pixel', \"Cascadia Code\", \"Microsoft YaHei UI\", monospace);font-size:24px;font-weight:400;font-synthesis:none;letter-spacing:0}.ds-readings small{font-size:12px;color:var(--ink-faint,#b4bfd2);line-height:1.5}@media(max-width:850px){.ds-readings{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:400px){.ds-traffic{padding:12px}.ds-readings>div{padding:12px}}"
+    },
+    {
+      "name": "Pixel Window Header",
+      "kind": "custom",
+      "refersTo": "window-brand",
+      "description": "主窗口的24px像素品牌和三色装饰点；圆点aria-hidden，无点击和键盘焦点。仅已登录顶栏的.window-brand > .window-lights使用translateX(-16px)左移，视口宽度≤760px时为-8px、≤420px时为-4px，品牌和导航位置保持不变，登录页三色点不受影响。像素字体从应用同源/fonts加载，不可用时使用已声明回退。",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-window\"><div class=\"ds-titlebar\"><span class=\"ds-lights\" aria-hidden=\"true\"><i></i><i></i><i></i></span><span class=\"ds-brand\">hy2panel</span></div><h1 class=\"ds-display\">接入</h1><p class=\"ds-body\">服务运行不代表设备已经连接。</p></div></div>",
+      "css": "@font-face{font-family:\"Ark Pixel\";src:url(\"/fonts/ark-pixel-12px-zh-hans.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}.ds-preview{padding:24px;border-radius:14px;color:var(--ink,#eef2fb);font-family:var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);font-variant-numeric:tabular-nums;background:radial-gradient(ellipse at 8% 22%,#1679a3 0%,transparent 44%),radial-gradient(ellipse at 91% 11%,#bc6d39 0%,transparent 42%),radial-gradient(ellipse at 85% 85%,#9d3e68 0%,transparent 40%),radial-gradient(ellipse at 17% 90%,#3b7e65 0%,transparent 44%),linear-gradient(125deg,#4a31a3 3%,#283f7d 43%,#54355f 75%,#c38e43 100%)}.ds-window{padding:20px;border:1px solid var(--panel-border,rgb(222 231 255 / 17%));border-radius:22px;background:var(--window-bg,rgb(18 23 34 / 62%));box-shadow:var(--window-shadow,0 24px 70px -18px rgb(5 8 20 / 72%));backdrop-filter:blur(30px) saturate(1.05);-webkit-backdrop-filter:blur(30px) saturate(1.05)}@media(max-width:400px){.ds-preview{padding:12px}.ds-window{padding:14px}}@media(prefers-reduced-motion:reduce){.ds-preview *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.ds-titlebar{display:flex;flex-wrap:wrap;align-items:center;gap:18px;padding-bottom:16px;border-bottom:1px solid var(--rule-soft,rgb(218 229 255 / 10%));color:var(--ink,#eef2fb)}.ds-lights{display:inline-flex;align-items:center;gap:8px}.ds-lights i{display:block;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(0 0 0 / 12%),0 1px 3px rgb(0 0 0 / 12%)}.ds-lights i:nth-child(1){background:#ff6059}.ds-lights i:nth-child(2){background:#ffbd2e}.ds-lights i:nth-child(3){background:#28c840}.ds-brand{font-family:var(--font-pixel,'Ark Pixel', \"Cascadia Code\", \"Microsoft YaHei UI\", monospace);font-size:24px;font-weight:400;font-synthesis:none;letter-spacing:0}.ds-display{margin:22px 0 8px;font-family:var(--font-pixel,'Ark Pixel', \"Cascadia Code\", \"Microsoft YaHei UI\", monospace);font-size:24px;font-weight:400;font-synthesis:none;line-height:1.5;letter-spacing:0}.ds-body{margin:0;color:var(--ink-soft,#c5cddd);font-size:13px;line-height:1.7}@media(max-width:420px){.ds-lights{gap:6px}.ds-lights i{width:10px;height:10px}}"
+    },
+    {
+      "name": "Credential Receipt",
+      "kind": "custom",
+      "refersTo": "receipt-paper",
+      "description": "票据打印槽、白纸与锯齿下缘。每次打开只送纸一次，轮询与当前凭据更新不重播。预览使用已有图像失败态，未提供真实凭据或伪造二维码；正式界面用当前链接生成带4模块静区的二维码。",
+      "html": "<div class=\"ds-preview\"><div class=\"ds-window\"><div class=\"ds-ticket-print\" data-ready=\"true\" data-animate=\"true\"><div class=\"ds-ticket-printer\" aria-hidden=\"true\"><div class=\"ds-printer-slot\"></div></div><div class=\"ds-ticket-feed\"><article class=\"ds-ticket-paper\" aria-label=\"节点接入凭据样式示例，未提供真实凭据\"><header class=\"ds-ticket-heading\"><h3>节点接入凭据</h3><p>—</p></header><p class=\"ds-ticket-image-error\" role=\"status\">二维码加载失败，请复制下方链接导入。</p><dl class=\"ds-ticket-details\"><div><dt>协议</dt><dd>—</dd></div><div><dt>地址</dt><dd class=\"ds-ticket-address\">—</dd></div></dl><p class=\"ds-ticket-note\">仅交给受信任的客户端</p></article></div></div></div></div>",
+      "css": "@font-face{font-family:\"Ark Pixel\";src:url(\"/fonts/ark-pixel-12px-zh-hans.woff2\") format(\"woff2\");font-weight:400;font-style:normal;font-display:swap}.ds-preview{padding:24px;border-radius:14px;color:var(--ink,#eef2fb);font-family:var(--font-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif);font-variant-numeric:tabular-nums;background:radial-gradient(ellipse at 8% 22%,#1679a3 0%,transparent 44%),radial-gradient(ellipse at 91% 11%,#bc6d39 0%,transparent 42%),radial-gradient(ellipse at 85% 85%,#9d3e68 0%,transparent 40%),radial-gradient(ellipse at 17% 90%,#3b7e65 0%,transparent 44%),linear-gradient(125deg,#4a31a3 3%,#283f7d 43%,#54355f 75%,#c38e43 100%)}.ds-window{padding:20px;border:1px solid var(--panel-border,rgb(222 231 255 / 17%));border-radius:22px;background:var(--window-bg,rgb(18 23 34 / 62%));box-shadow:var(--window-shadow,0 24px 70px -18px rgb(5 8 20 / 72%));backdrop-filter:blur(30px) saturate(1.05);-webkit-backdrop-filter:blur(30px) saturate(1.05)}@media(max-width:400px){.ds-preview{padding:12px}.ds-window{padding:14px}}@media(prefers-reduced-motion:reduce){.ds-preview *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}.ds-ticket-print { width: min(336px, 100%); padding-top: 2px; } .ds-ticket-printer { position: relative; z-index: 1; height: 28px; padding: 11px 13px; border: 1px solid var(--panel-border,rgb(222 231 255 / 17%)); border-radius: 11px 11px 7px 7px; background: var(--window-head,rgb(31 32 49 / 42%)); box-shadow: 0 4px 9px -3px rgb(0 0 0 / 45%); } .ds-printer-slot { height: 5px; border-radius: 3px; background: #101219; box-shadow: inset 0 2px 3px rgb(0 0 0 / 80%), 0 1px 0 rgb(255 255 255 / 14%); } .ds-ticket-feed { overflow: hidden; margin: -7px 12px 0; padding-bottom: 12px; } .ds-ticket-paper { position: relative; padding: 23px 20px 17px; background: #fff; color: #1d1d1f; transform: translateY(0); } .ds-ticket-paper::after { content: ''; position: absolute; inset: auto 0 -8px; height: 9px; background: #fff; clip-path: polygon(0 0, 100% 0, 100% 35%, 97.5% 100%, 95% 35%, 92.5% 100%, 90% 35%, 87.5% 100%, 85% 35%, 82.5% 100%, 80% 35%, 77.5% 100%, 75% 35%, 72.5% 100%, 70% 35%, 67.5% 100%, 65% 35%, 62.5% 100%, 60% 35%, 57.5% 100%, 55% 35%, 52.5% 100%, 50% 35%, 47.5% 100%, 45% 35%, 42.5% 100%, 40% 35%, 37.5% 100%, 35% 35%, 32.5% 100%, 30% 35%, 27.5% 100%, 25% 35%, 22.5% 100%, 20% 35%, 17.5% 100%, 15% 35%, 12.5% 100%, 10% 35%, 7.5% 100%, 5% 35%, 2.5% 100%, 0 35%); } .ds-ticket-print[data-ready='false'] .ds-ticket-paper { visibility: hidden; } .ds-ticket-print[data-ready='true'][data-animate='true'] .ds-ticket-paper { animation: ds-ticket-feed 700ms cubic-bezier(0.2, 0.75, 0.25, 1) both; } .ds-ticket-heading { padding-bottom: 12px; text-align: center; } .ds-ticket-heading h3 { margin: 0; color: #1d1d1f; font-family: var(--font-pixel,'Ark Pixel', \"Cascadia Code\", \"Microsoft YaHei UI\", monospace); font-size: 24px; font-weight: 400; font-synthesis: none; line-height: 1.5; letter-spacing: 0; } .ds-ticket-heading p { margin: 3px 0 0; color: #48484d; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; } .ds-ticket-qr { display: block; width: min(232px, 100%); height: auto; margin: 0 auto 14px; aspect-ratio: 1; background: #fff; } .ds-ticket-details { display: grid; gap: 9px; margin: 0; padding-top: 14px; border-top: 1px dashed #b6b6bb; font-size: 12px; line-height: 1.6; } .ds-ticket-details > div { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; } .ds-ticket-details dt { color: #56565c; } .ds-ticket-details dd { margin: 0; color: #1d1d1f; text-align: right; overflow-wrap: anywhere; } .ds-ticket-address { font-family: var(--font-mono,'Ark Pixel', \"Cascadia Code\", \"SFMono-Regular\", Consolas, \"Liberation Mono\", \"Microsoft YaHei UI\", monospace); } .ds-ticket-note { margin: 15px 0 0; color: #56565c; font-size: 11px; line-height: 1.6; text-align: center; } .ds-ticket-image-error { padding: 40px 0; color: #48484d; font-size: 12px; line-height: 1.7; text-align: center; } @keyframes ds-ticket-feed { from { transform: translateY(calc(-100% - 12px)); } to { transform: translateY(0); } } @media (max-width: 380px) { .ds-ticket-feed { margin-inline: 8px; } .ds-ticket-paper { padding-inline: 16px; } } @media (prefers-reduced-motion: reduce) { .ds-ticket-print[data-ready='true'] .ds-ticket-paper { animation: none !important; transform: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "彩色背景上的玻璃工作区",
+    "overview": "深色半透明主窗口悬在青、橙、紫红和绿色的柔和背景上。顶部四项导航、统一主机摘要、带细亮边的任务分组和更深的内容面组织数据与操作。Ark Pixel 为页面标题、主窗口品牌和机器读数提供像素笔画；正文、表单和说明使用系统无衬线，保持紧凑运维界面的可读性。\n\n用户提供的五张“Obsidian 的夜间模式太绝了”参考图确定深色玻璃、透色背景与紧凑控制的方向；用户随后明确要求 macOS 风格三色窗口点、像素字体、二维码出票动画和立体图。截图中的专有图标、像素山景、图表源码和 JPEG 不随应用发布。背景与业务界面独立实现；[Hairline](https://github.com/lucasmarkes/hairline) 0.5.1（MIT）的组件与依赖仍在源码中，当前页面未挂载。Ark Pixel 简体中文等宽字体按 OFL 1.1 本地分发。两者来源记入 THIRD_PARTY_NOTICES.md；完整许可随静态资源提供，分别为 `web/public/licenses/Hairline-MIT.txt` 和 `web/public/fonts/OFL-ArkPixel.txt`。参考图来源和版本记录保留在 PRODUCT.md 与 surface brief。\n\n运动跟随操作发生：每次打开凭据送出一次纸条，进入立体图显示柱体，工作区切换和复制给出短反馈。HY2 结果收到后逐项揭示，全通过收起，有异常展开；背景静止。减少动态效果时保留可读终态和全部操作。",
+    "keyCharacteristics": [
+      "默认深色；保存过的亮色或跟随系统偏好继续生效。",
+      "登录页以全页居中的玻璃表单组呈现，保留窗口条、密码说明和安全信息，随主题切换。",
+      "最大 1280px 的玻璃窗口，净内容宽度约 1160px；主机资源在四个工作区及手机上可见。",
+      "22px 主窗口、20px 任务组与 16px 内层表面，透色、细边和阴影共同形成层级。",
+      "像素标题与数据配无衬线正文；三色圆点只是窗口装饰。",
+      "接入双栏，流量以页内切换分开趋势与明细测速；趋势占整行并配下方四个即时读数。维护按任务分栏，设置以四个页内分类分别呈现。",
+      "节点侧栏最大 560px，仅显示所选协议；紧凑标题栏、独立滚动字段区与底部独立保存区保持同一工作面。",
+      "白纸黑字的凭据票据、可键盘选择的双协议立体图，以及有限、可关闭的动作反馈。",
+      "服务状态、设备验证、代理流量与主机网络各自陈述，视觉分组不改变数据含义。"
+    ],
+    "rules": [
+      {
+        "name": "The Explicit State Rule",
+        "body": "主机与协议共用 `describeServiceStatus`：缺失或未知为中性“状态未知”，unavailable 为中性“状态不可用”；启动中、停止中、重载中也为中性。inactive 显示危险色“已停止”，failed 显示危险色“启动失败”，active 显示成功色“运行中”；启用协议对应“已启用”。协议主动停用保持中性“已停用”，设备状态独立标明“未测试”或“未启用”。",
+        "section": "colors"
+      },
+      {
+        "name": "The Pixel Roles Rule",
+        "body": "像素字体用于标题、窗口品牌、导航、时间范围和机器读数，正文与表单保留系统无衬线。像素标题使用真实 400 字重和 `font-synthesis: none`，不从单字重字体合成粗体。",
+        "section": "typography"
+      },
+      {
+        "name": "The One Blur Layer Rule",
+        "body": "已登录界面只由主窗口承担 30px 背景模糊，业务组和内层面不重复叠加滤镜；登录没有主窗口，由登录组承担 22px 模糊。侧栏与凭据浮层保持实色。",
+        "section": "elevation"
+      },
+      {
+        "name": "The Motion Ends Rule",
+        "body": "操作反馈只播放一次，不给背景、票据或立体柱体添加循环。`prefers-reduced-motion` 下票据、柱体和诊断结果直接显示终态，图表模式切换跳过容器高度动画；全局动画与过渡缩至 `0.01ms`，平滑滚动关闭，节点 Sheet 另有显式覆写。未挂载的 Hairline 组件仍保留静态与禁用指针响应的降级行为。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** 保持彩色背景、玻璃主窗口、顶栏和内容边缘的共同结构。",
+      "**Do** 使用实际语义变量同步亮暗主题，保留透明度、文字对比与清晰焦点。",
+      "**Do** 让登录表单在全页居中，并随当前主题切换。",
+      "**Do** 让主窗口承担已登录界面的背景模糊，保持业务分组轻量。",
+      "**Do** 保留真实状态、手机主机资源、单位、数据来源及操作后果。",
+      "**Do** 按像素字角色分配字体，随本地字体保留 OFL，随 Hairline 保留 MIT 许可信息。",
+      "**Do** 为票据和立体图保留静态终态、键盘操作、真实数据及缺口说明。"
+    ],
+    "donts": [
+      "**Don't** 搬入截图中的专有图标、山景或图表源码，或把五张参考 JPEG 发布成页面背景；已授权采用的 Hairline 与 Ark Pixel 按各自许可证分发。",
+      "**Don't** 用无依据的业务数据补充视觉效果。",
+      "**Don't** 将透明玻璃层扁平化为旧白色表面，或在每个业务组继续叠加 blur。",
+      "**Don't** 用零代替未知，把服务运行说成设备已连接，或常驻暴露连接凭据。",
+      "**Don't** 把三色圆点变成假的窗口控制，给二维码添加主题滤镜，或给装饰运动添加自动循环。"
+    ]
+  }
+}

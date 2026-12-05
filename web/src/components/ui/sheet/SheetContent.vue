@@ -4,6 +4,7 @@ import { X } from '@lucide/vue'
 import { cn } from '@/lib/utils'
 import { sheetVariants } from '.'
 import SheetOverlay from './SheetOverlay.vue'
+defineOptions({ inheritAttrs: false })
 const props = defineProps({
   side: { type: String, default: 'right' },
   forceMount: { type: Boolean, default: false },
@@ -17,6 +18,7 @@ const emit = defineEmits(['escapeKeyDown', 'pointerDownOutside', 'focusOutside',
   <DialogPortal :force-mount="forceMount || undefined">
     <SheetOverlay :force-mount="forceMount" />
     <DialogContent
+      v-bind="$attrs"
       :force-mount="forceMount || undefined"
       :class="cn(sheetVariants({ side }), props.class)"
       @escape-key-down="emit('escapeKeyDown', $event)"
